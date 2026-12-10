@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://punddon.com/gift-tax">
+<meta name="description" content="2026년 증여세 계산기. 부모님·배우자에게 받은 돈의 증여세와 10년 합산 비과세 한도, 혼인·출산 공제, 신고기한까지 바로 계산합니다.">
+<title>증여세 계산기 | 푼돈투자자의 돈계산기</title>
+<meta name="claude:search" content="증여세 계산기. 증여 금액, 받는 사람과의 관계, 최근 10년 동안 받은 금액을 넣으면 공제 한도, 과세표준, 실제로 낼 증여세와 앞으로 세금 없이 더 받을 수 있는 금액을 바로 보여줍니다. 혼인·출산 공제, 세대생략 할증, 신고세액공제 3%, 신고기한 계산을 지원합니다. 파란색과 흰색의 깔끔한 금융 계산기 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 믿을 수 있는 동네 세무 상담 창구, 차분하고 숫자가 주인공
+   IDEA: 국세청 고지서처럼 칸이 딱 맞는 계산서
+   PICTURE: 오른쪽(모바일은 위) 큰 결과 카드 - 낼 세금과 남은 비과세 한도 막대
+   COLOUR and TYPE: 흰 바탕, 시그니처 블루 #3880F6, 경고만 빨강 / Noto Sans KR
+   LAYOUT: 입력 왼쪽, 결과 오른쪽, 600px 아래는 결과가 위 */
+:root{color-scheme:light;--bg:light-dark(#fff,#0d1320);--card:light-dark(#fff,#151d2e);--ink:light-dark(#141a26,#e9eef8);--mute:light-dark(#5d6677,#9aa5ba);--line:light-dark(#dfe5f0,#26314a);--blue:#3880F6;--blue2:light-dark(#e8f0fe,#1b2c4f);--red:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff}
+header .band{padding-block:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.5px}
+.brand small{font-weight:500;opacity:.85;font-size:13px;margin-left:6px}
+header a{color:#fff;font-size:13px;opacity:.9}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.1;letter-spacing:-1.5px;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mute);margin:0;max-width:62ch}
+</style>
+<header><div class="band"><a class="brand" href="/" style="color:#fff;text-decoration:none;opacity:1;font-size:19px">푼돈투자자의 돈계산기<small>직접 해본 재테크 기록</small></a><a href="https://blog.naver.com/punddon">blog.naver.com/punddon</a></div></header>
+<div class="band" style="padding-bottom:8px">
+<h1>증여세 계산기</h1>
+<p class="lead">받은 돈과 관계만 넣으면 낼 세금, 그리고 앞으로 세금 없이 더 받을 수 있는 금액까지 바로 나옵니다. 2026년 12월 시행 중인 상속세 및 증여세법 기준입니다.</p>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:18px}
+.hint{color:var(--mute);font-size:13px;margin-top:4px}
+select,input[type=text],input[type=date]{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
+select:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);border-color:var(--blue)}
+.money{position:relative}.money input{padding-right:52px;text-align:right}
+.money span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--blue);flex:none;margin-top:2px}
+.chk b{font-weight:500}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.presets button{font:inherit;font-size:14px;padding:9px 14px;min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--blue);color:var(--blue)}
+.res{position:sticky;top:16px;border:2px solid var(--blue)}
+.res .k{color:var(--mute);font-size:14px}
+.big{font-size:clamp(38px,6vw,56px);font-weight:900;letter-spacing:-2px;line-height:1.1;color:var(--blue);margin:4px 0 6px}
+.big.zero{color:var(--ink)}
+.say{font-size:16px;margin:0 0 18px}
+.bar{height:14px;background:var(--blue2);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.bar.over i{background:var(--red)}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+td{padding:8px 0;border-top:1px solid var(--line)}td:last-child{text-align:right}
+tr.t td{font-weight:700;border-top:2px solid var(--ink)}
+.due{margin-top:16px;padding:12px 14px;background:var(--blue2);border-radius:10px;font-size:15px}
+.copy{margin-top:14px;width:100%;font:inherit;font-weight:700;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer}
+.blog{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:14px 16px;border-radius:12px;background:var(--blue2);color:light-dark(#1a4fb5,#cfe0ff);border:1.5px solid var(--blue);text-decoration:none;font-size:14px;line-height:1.45;animation:nudge 2.4s ease-in-out 1.5s 3}
+.blog b{font-size:16px}.blog .arr{font-size:24px;font-weight:900;flex:none;color:var(--blue)}
+.blog:hover{background:var(--blue);color:#fff}.blog:hover .arr{color:#fff}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--blue);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.dock a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:640px;min-height:44px;color:#fff;text-decoration:none;font-size:15px}
+.dock b{background:#fff;color:var(--blue);border-radius:99px;padding:8px 16px;font-size:14px;white-space:nowrap}
+body{padding-bottom:76px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+</style>
+<div class="band" style="padding-top:20px">
+<div class="presets" id="presets"></div>
+<div class="grid">
+<form class="card" id="f" onsubmit="return false">
+<div class="field"><label class="f" for="rel">누구에게서 받나요?</label>
+<select id="rel">
+<option value="p_adult">부모·조부모 → 성인 자녀(손주)</option>
+<option value="p_minor">부모·조부모 → 미성년 자녀(손주)</option>
+<option value="spouse">배우자</option>
+<option value="child">자녀 → 부모</option>
+<option value="kin">기타 친족 (형제자매, 사촌 등)</option>
+<option value="other">남 (친족 아님)</option>
+</select>
+<div class="hint">부모님은 아버지·어머니를 한 사람으로 보고 합칩니다.</div></div>
+<div class="field"><label class="f" for="amt">이번에 받는 금액</label>
+<div class="money"><input type="text" inputmode="numeric" id="amt" value="3,000"><span>만원</span></div></div>
+<div class="field"><label class="f" for="prev">최근 10년 동안 같은 쪽에서 이미 받은 금액</label>
+<div class="money"><input type="text" inputmode="numeric" id="prev" value="0"><span>만원</span></div>
+<div class="hint">같은 관계 그룹에서 받은 돈은 10년간 합쳐서 공제 한도를 씁니다.</div></div>
+<div class="field"><label class="f" for="paid">그때 이미 낸 증여세</label>
+<div class="money"><input type="text" inputmode="numeric" id="paid" value="0"><span>만원</span></div></div>
+<label class="chk" id="mWrap"><input type="checkbox" id="marry"><span><b>혼인·출산 공제 적용</b><div class="hint">혼인신고 전후 2년, 또는 출생 후 2년 안에 받은 돈이면 최대 1억 원 추가 공제 (평생 한 번, 혼인·출산 합산)</div></span></label>
+<label class="chk" id="gWrap"><input type="checkbox" id="skip"><span><b>조부모가 손주에게 바로 주는 경우</b><div class="hint">세대생략 할증 30% (미성년자가 20억 원 넘게 받으면 40%)</div></span></label>
+<label class="chk"><input type="checkbox" id="ontime" checked><span><b>기한 안에 신고할 예정</b><div class="hint">신고세액공제 3%</div></span></label>
+<div class="field" style="margin-top:8px"><label class="f" for="date">받은 날짜 (신고기한 계산용)</label>
+<input type="date" id="date"></div>
+</form>
+<section class="card res" aria-live="polite">
+<div class="k">내야 할 증여세</div>
+<div class="big num" id="tax">0원</div>
+<p class="say" id="say"></p>
+<div class="k">비과세 한도 사용</div>
+<div class="bar" id="bar"><i id="barI" style="width:0"></i></div>
+<div class="barl"><span id="used"></span><span id="lim"></span></div>
+<table id="tb"></table>
+<div class="due" id="due"></div>
+<button class="copy" id="cp" type="button">결과 복사하기</button>
+<a class="blog" href="https://blog.naver.com/punddon" target="_blank" rel="noopener"><span><b>이 금액, 신고는 어떻게 하지?</b><br>증여세 신고 방법·절세 사례 블로그에서 보기</span><span class="arr">→</span></a>
+</section>
+</div>
+</div>
+
+<style>
+.info h2{font-size:24px;letter-spacing:-.8px;margin:0 0 12px}
+.info table{margin-top:0}
+.info th{text-align:left;font-size:14px;color:var(--mute);font-weight:500;padding:8px 0;border-bottom:2px solid var(--ink)}
+.info th:last-child{text-align:right}
+.src{color:var(--mute);font-size:13px;margin-top:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:28px 16px 40px}
+footer a{color:var(--blue)}
+</style>
+<div class="band info"><div class="cols">
+<div class="card"><h2>관계별 공제 한도 (10년 합산)</h2>
+<table><thead><tr><th>받는 사람 기준 관계</th><th>공제 한도</th></tr></thead><tbody id="limT"></tbody></table>
+<div class="src">2026년 12월 기준, 출처: 국세청 · 상속세 및 증여세법 제53조, 제53조의2</div></div>
+<div class="card"><h2>증여세 세율</h2>
+<table><thead><tr><th>과세표준</th><th>세율 / 누진공제</th></tr></thead><tbody id="rateT"></tbody></table>
+<div class="src">2026년 12월 기준, 출처: 국세청 · 상속세 및 증여세법 제56조</div></div>
+</div></div>
+<footer>이 계산기는 현금 증여를 기준으로 한 참고용입니다. 부동산·주식 평가, 부담부증여 등은 홈택스 모의계산이나 세무사 상담으로 확인하세요.<br>
+© 푼돈투자자의 돈계산기 · <a href="https://blog.naver.com/punddon">blog.naver.com/punddon</a></footer>
+<div class="dock"><a href="https://blog.naver.com/punddon" target="_blank" rel="noopener"><span>직접 해본 재테크 기록, 푼돈투자자 블로그</span><b>블로그 보기</b></a></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MAN=10000;
+const LIM={p_adult:5000*MAN,p_minor:2000*MAN,spouse:60000*MAN,child:5000*MAN,kin:1000*MAN,other:0};
+const LIMNAME=[["배우자","6억 원"],["부모·조부모 → 성인 자녀","5,000만 원"],["부모·조부모 → 미성년 자녀","2,000만 원"],["혼인·출산 추가 공제","1억 원 (평생)"],["자녀 → 부모","5,000만 원"],["기타 친족","1,000만 원"],["남","없음"]];
+const RATES=[[1e8,.1,0],[5e8,.2,1e7],[1e9,.3,6e7],[3e9,.4,1.6e8],[Infinity,.5,4.6e8]];
+const RNAME=[["1억 원 이하","10% / 없음"],["5억 원 이하","20% / 1,000만 원"],["10억 원 이하","30% / 6,000만 원"],["30억 원 이하","40% / 1억 6,000만 원"],["30억 원 초과","50% / 4억 6,000만 원"]];
+$("limT").innerHTML=LIMNAME.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join("");
+$("rateT").innerHTML=RNAME.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join("");
+const PRESETS=[["엄마가 준 3,000만 원",{rel:"p_adult",amt:3000,prev:0}],["부모님께 8,000만 원",{rel:"p_adult",amt:8000,prev:0}],["결혼자금 1억 5,000만 원",{rel:"p_adult",amt:15000,prev:0,marry:true}],["배우자에게 7억 원",{rel:"spouse",amt:70000,prev:0}]];
+$("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join("");
+const num=v=>Number(String(v).replace(/[^0-9]/g,""))||0;
+const fmt=v=>Math.round(v).toLocaleString("ko-KR");
+function won(v){v=Math.round(v);if(v<=0)return"0원";const e=Math.floor(v/1e8),m=Math.floor(v%1e8/1e4),r=v%1e4;let s="";if(e)s+=e.toLocaleString()+"억 ";if(m)s+=m.toLocaleString()+"만 ";if(r&&!e)s+=r.toLocaleString();return(s.trim()+"원").replace(" 원","원")}
+function calc(){
+const rel=$("rel").value,amt=num($("amt").value)*MAN,prev=num($("prev").value)*MAN,paid=num($("paid").value)*MAN;
+const asc=rel==="p_adult"||rel==="p_minor";
+$("mWrap").style.display=asc?"":"none";$("gWrap").style.display=asc?"":"none";
+const marry=asc&&$("marry").checked,skip=asc&&$("skip").checked,ontime=$("ontime").checked;
+const total=amt+prev,limit=LIM[rel]+(marry?1e8:0);
+const ded=Math.min(limit,total),base=Math.max(0,total-ded);
+let calcTax=0,rate=0;
+if(base>=5e5){const b=RATES.find(r=>base<=r[0]);calcTax=base*b[1]-b[2];rate=b[1]}
+let sur=0;if(skip&&calcTax>0)sur=calcTax*(rel==="p_minor"&&total>2e9?.4:.3);
+const before=Math.max(0,calcTax+sur-paid),credit=ontime?before*.03:0,tax=Math.max(0,before-credit);
+const left=Math.max(0,limit-total);
+$("tax").textContent=won(tax);$("tax").classList.toggle("zero",tax===0);
+$("say").textContent=tax===0?(total>limit?(base<5e5?"과세표준이 50만 원 미만이라 낼 세금이 없습니다.":"이미 낸 세금으로 정산돼 더 낼 세금이 없습니다."):`세금 없이 받을 수 있는 금액입니다. 앞으로 ${won(left)}까지 더 받아도 비과세예요.`):`공제 한도를 ${won(total-limit)} 넘어서 세금이 붙습니다. 최고 세율 구간은 ${rate*100}%입니다.`;
+const pct=limit?Math.min(100,total/limit*100):100;
+$("barI").style.width=pct+"%";$("bar").classList.toggle("over",total>limit);
+$("used").textContent=`10년 합산 ${won(total)}`;$("lim").textContent=`한도 ${won(limit)}`;
+const rows=[["증여재산 (10년 합산)",total],["증여재산공제",-ded],["과세표준",base],["산출세액",calcTax]];
+if(sur)rows.push(["세대생략 할증",sur]);if(paid)rows.push(["이미 낸 증여세",-paid]);if(credit)rows.push(["신고세액공제 3%",-credit]);
+$("tb").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]<0?"-":""}${fmt(Math.abs(r[1]))}원</td></tr>`).join("")+`<tr class="t"><td>납부할 세액</td><td class="num">${fmt(tax)}원</td></tr>`;
+const d=$("date").value;
+if(d){const[y,m]=d.split("-").map(Number);const end=new Date(y,m+3,0);$("due").innerHTML=`신고기한: <b class="num">${end.getFullYear()}년 ${end.getMonth()+1}월 ${end.getDate()}일</b>까지 (받은 달 말일부터 3개월)`;}
+else $("due").textContent="받은 날짜를 넣으면 신고기한을 알려드려요. 비과세라도 신고해 두면 나중에 자금출처 소명이 쉬워집니다.";
+try{localStorage.setItem("giftcalc",JSON.stringify({rel,amt:$("amt").value,prev:$("prev").value,paid:$("paid").value,marry:$("marry").checked,skip:$("skip").checked,ontime,d}))}catch(e){}
+window._res=`[증여세 계산 결과] 10년 합산 ${won(total)}, 공제 ${won(ded)}, 납부할 세액 ${won(tax)}${tax===0?` (앞으로 ${won(left)} 더 비과세)`:""} - 푼돈투자자의 돈계산기`;
+}
+function commas(e){const t=e.target;if(t.type!=="text")return;const n=num(t.value);t.value=n?n.toLocaleString("ko-KR"):"0"}
+$("f").addEventListener("input",e=>{commas(e);calc()});
+$("f").addEventListener("change",calc);
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=PRESETS[b.dataset.i][1];$("rel").value=p.rel;$("amt").value=p.amt.toLocaleString();$("prev").value=p.prev;$("paid").value=0;$("marry").checked=!!p.marry;$("skip").checked=false;calc()});
+$("cp").addEventListener("click",()=>{navigator.clipboard.writeText(window._res).then(()=>{$("cp").textContent="복사했어요";setTimeout(()=>$("cp").textContent="결과 복사하기",1500)}).catch(()=>{$("cp").textContent="복사가 막혀 있어요"})});
+try{const s=JSON.parse(localStorage.getItem("giftcalc")||"null");if(s){$("rel").value=s.rel;$("amt").value=s.amt;$("prev").value=s.prev;$("paid").value=s.paid;$("marry").checked=s.marry;$("skip").checked=s.skip;$("ontime").checked=s.ontime;if(s.d)$("date").value=s.d}}catch(e){}
+calc();
+}
+</script>
+</body>
+</html>

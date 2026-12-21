@@ -1,0 +1,21 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', '.github/workflows/indexnow.yml']
+  workflow_dispatch: {}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Cloudflare 배포 기다리기
+        run: sleep 150
+      - name: 바뀐 페이지 제출 (처음·사이트맵 변경·수동 실행이면 사이트맵 전체)
+        run: |
+          CH=$(git diff --name-only HEAD~1 HEAD)
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$CH" | grep -q 'indexnow.yml\|public/sitemap.xml'; then tools/indexnow.sh; exit 0; fi
+          URLS=()
+          for f in $(echo "$CH" | grep '^public/.*\.html$' || true); do p=${f#public/}; p=${p%.html}; [ "$p" = index ] && p=""; [ "$p" = 404 ] && continue; URLS+=("https://punddon.com/$p"); done
+          if [ ${#URLS[@]} -gt 0 ]; then tools/indexnow.sh "${URLS[@]}"; else echo "제출할 페이지 없음"; fi

@@ -34,6 +34,7 @@
 - [부동산 복비 계산기](https://punddon.com/brokerage-fee): 매매·전세·월세 중개수수료와 부가세 포함 금액 (자료 기준: 2026년 12월)
 - [전세 vs 월세 계산기](https://punddon.com/jeonse-vs-monthly): 전세대출 이자·보증금 기회비용과 월세를 같은 기간으로 비교, 손익분기 월세·대출금리·수익률 역산, 전월세 전환율 법정 상한 연 5.25% (자료 기준: 2026년 12월, 기준금리 2026년 11월 26일)
 - [초등학교 학생 수 순위](https://punddon.com/school-ranking): 전국 초등학교 6,274곳의 전교생·학급당 학생 수·1학년 3년 증감·6학년 전입·전출을 시·군·구별로 정렬 (자료: 학교알리미 2026년 5월 공시)
+  - 시·도별 구·군 순위: [서울](https://punddon.com/school-ranking/seoul), [경기](https://punddon.com/school-ranking/gyeonggi), [인천](https://punddon.com/school-ranking/incheon), [부산](https://punddon.com/school-ranking/busan), [대구](https://punddon.com/school-ranking/daegu), [대전](https://punddon.com/school-ranking/daejeon), [울산](https://punddon.com/school-ranking/ulsan), [세종](https://punddon.com/school-ranking/sejong), [광주·전남](https://punddon.com/school-ranking/gwangju-jeonnam), [강원](https://punddon.com/school-ranking/gangwon), [충북](https://punddon.com/school-ranking/chungbuk), [충남](https://punddon.com/school-ranking/chungnam), [전북](https://punddon.com/school-ranking/jeonbuk), [경북](https://punddon.com/school-ranking/gyeongbuk), [경남](https://punddon.com/school-ranking/gyeongnam), [제주](https://punddon.com/school-ranking/jeju)
 
 ## 대출
 

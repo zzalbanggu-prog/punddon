@@ -1,0 +1,27 @@
+name: 학교알리미 데이터 수집
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/fetch_schools.py']
+permissions:
+  contents: write
+concurrency: schools
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet openpyxl
+      - run: python3 tools/fetch_schools.py
+        env:
+          SCHOOLINFO_API_KEY: ${{ secrets.SCHOOLINFO_API_KEY }}
+      - name: school-data 브랜치에만 저장 (사이트에는 반영하지 않음)
+        run: |
+          cd out
+          git init -q -b school-data
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "학교알리미 수집 결과"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" school-data

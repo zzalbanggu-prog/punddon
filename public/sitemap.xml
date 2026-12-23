@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://punddon.com/</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/home.png</image:loc></image:image></url>
-<url><loc>https://punddon.com/about</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/home.png</image:loc></image:image></url>
+<url><loc>https://punddon.com/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://punddon.com/og/home.png</image:loc></image:image></url>
+<url><loc>https://punddon.com/about</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://punddon.com/og/home.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/schd</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/schd.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/dividend</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/dividend.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/rebalancing</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/rebalancing.png</image:loc></image:image></url>
@@ -20,9 +20,11 @@
 <url><loc>https://punddon.com/prepayment-fee</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/prepayment-fee.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/stress-dsr</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/stress-dsr.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/pension-tax-credit</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/pension-tax-credit.png</image:loc></image:image></url>
+<url><loc>https://punddon.com/card-deduction</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://punddon.com/og/card-deduction.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/hometown</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://punddon.com/og/hometown.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/health-dependent</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/health-dependent.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/car-tax</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/car-tax.png</image:loc></image:image></url>
+<url><loc>https://punddon.com/car-acquisition-tax</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://punddon.com/og/car-acquisition-tax.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/ev-price</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/ev-price.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/tesla</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/tesla.png</image:loc></image:image></url>
 <url><loc>https://punddon.com/car-size</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://punddon.com/og/car-size.png</image:loc></image:image></url>

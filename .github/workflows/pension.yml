@@ -1,4 +1,4 @@
-name: 연기금 주식 보유 데이터 수집
+name: 국민연금 주식 보유 데이터 수집
 on:
   workflow_dispatch:
   schedule:
@@ -17,11 +17,11 @@ jobs:
       - run: python3 tools/pension/fetch.py
       - name: 빠진 파일이 있으면 멈춤 (이전 원본 보존)
         run: |
-          for p in 'nps_kr_*.pdf:3' 'nps_gl_*.pdf:3' 'dg_geps_*.csv:3' 'dg_tp_*.csv:3' 'kic.json:1' 'nps13f.json:1'; do
+          for p in 'nps_kr_*.pdf:3' 'nps_gl_*.pdf:3' 'dg_nps_*.csv:3' 'nps13f.json:1'; do
             n=$(ls out/${p%%:*} 2>/dev/null | wc -l); echo "${p%%:*} $n개"; [ "$n" -ge "${p##*:}" ] || exit 1; done
       - name: pension-data 브랜치에만 저장 (사이트에는 반영하지 않음)
         run: |
           cd out && git init -q -b pension-data
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add . && git commit -qm "연기금 수집 원본"
+          git add . && git commit -qm "국민연금 수집 원본"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pension-data

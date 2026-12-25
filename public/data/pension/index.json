@@ -48,7 +48,7 @@
     "total": 5275092,
     "source": "국민연금기금운용본부 「해외주식 종목별 투자 현황(2025년 말)」",
     "url": "https://fund.nps.or.kr/impa/edwmpblnt/getOHEF0001M0.do?cat=YEA",
-    "note": "",
+    "note": "평가액 10억 원 미만 종목은 공시에서 생략됐습니다. 지분율이 앞 해보다 갑자기 크게 낮게 적힌 종목(예: 2025년 말 부킹홀딩스 0.03%)이 있어 지분율은 참고만 하세요.",
     "file": "nps-gl-2025.json"
    },
    {
@@ -60,7 +60,7 @@
     "total": 4240051,
     "source": "국민연금기금운용본부 「해외주식 종목별 투자 현황(2024년 말)」",
     "url": "https://fund.nps.or.kr/impa/edwmpblnt/getOHEF0001M0.do?cat=YEA",
-    "note": "",
+    "note": "평가액 10억 원 미만 종목은 공시에서 생략됐습니다. 지분율이 앞 해보다 갑자기 크게 낮게 적힌 종목(예: 2025년 말 부킹홀딩스 0.03%)이 있어 지분율은 참고만 하세요.",
     "file": "nps-gl-2024.json"
    },
    {
@@ -72,140 +72,8 @@
     "total": 3160042,
     "source": "국민연금기금운용본부 「해외주식 종목별 투자 현황(2023년 말)」",
     "url": "https://fund.nps.or.kr/impa/edwmpblnt/getOHEF0001M0.do?cat=YEA",
-    "note": "",
+    "note": "평가액 10억 원 미만 종목은 공시에서 생략됐습니다. 지분율이 앞 해보다 갑자기 크게 낮게 적힌 종목(예: 2025년 말 부킹홀딩스 0.03%)이 있어 지분율은 참고만 하세요.",
     "file": "nps-gl-2023.json"
-   }
-  ]
- },
- "geps": {
-  "kr": [
-   {
-    "base": "2025-12-31",
-    "published": "2026-04-28",
-    "unit": "억원",
-    "third": "own",
-    "n": 10,
-    "total": 7531,
-    "source": "공공데이터포털 「공무원연금공단_국내 주식 투자 정보」",
-    "url": "https://www.data.go.kr/data/15049692/fileData.do",
-    "note": "평가액 상위 10개만 공개됐고 국내 주식 ETF는 빠져 있습니다. 2025년 자료에는 지분율이 없습니다.",
-    "file": "geps-kr-2025.json"
-   },
-   {
-    "base": "2024-12-31",
-    "published": "2025-05-30",
-    "unit": "억원",
-    "third": "own",
-    "n": 5,
-    "total": 2722,
-    "source": "공공데이터포털 「공무원연금공단_국내 주식 투자 정보」",
-    "url": "https://www.data.go.kr/data/15049692/fileData.do",
-    "note": "평가액 상위 5개만 공개됐고 국내 주식 ETF는 빠져 있습니다.",
-    "file": "geps-kr-2024.json"
-   },
-   {
-    "base": "2023-12-31",
-    "published": "2024-05-10",
-    "unit": "억원",
-    "third": "own",
-    "n": 5,
-    "total": 2614,
-    "source": "공공데이터포털 「공무원연금공단_국내 주식 투자 정보」",
-    "url": "https://www.data.go.kr/data/15049692/fileData.do",
-    "note": "평가액 상위 5개만 공개됐습니다. 이 해 비중(삼성전자 31.94%)은 다른 해와 계산 기준이 달라 보여 그대로 비교하지 않는 게 좋습니다.",
-    "file": "geps-kr-2023.json"
-   }
-  ]
- },
- "tp": {
-  "kr": [
-   {
-    "base": "2025-12-31",
-    "published": "2026-06-25",
-    "unit": "억원",
-    "third": "own",
-    "n": 5,
-    "total": 24397,
-    "source": "공공데이터포털 「사립학교교직원연금공단_국내 주식 투자 정보」",
-    "url": "https://www.data.go.kr/data/15045826/fileData.do",
-    "note": "국내주식 직접운용 상위 5개만 공개됐습니다. 지분율은 공개되지 않았고, 비중은 평가액과 비율이 맞지 않는 칸이 있지만 공시 원문 그대로 옮겼습니다.",
-    "file": "tp-kr-2025.json"
-   },
-   {
-    "base": "2024-12-31",
-    "published": "2025-06-10",
-    "unit": "억원",
-    "third": "own",
-    "n": 5,
-    "total": 7633,
-    "source": "공공데이터포털 「사립학교교직원연금공단_국내 주식 투자 정보」",
-    "url": "https://www.data.go.kr/data/15045826/fileData.do",
-    "note": "국내주식 직접운용 상위 5개만 공개됐습니다. 지분율은 공개되지 않았습니다.",
-    "file": "tp-kr-2024.json"
-   },
-   {
-    "base": "2022-12-31",
-    "published": "2023-05-24",
-    "unit": "억원",
-    "third": "own",
-    "n": 5,
-    "total": 7475,
-    "source": "공공데이터포털 「사립학교교직원연금공단_국내 주식 투자 정보」",
-    "url": "https://www.data.go.kr/data/15045826/fileData.do",
-    "note": "국내주식 상위 5개만 공개됐습니다. 2023년 말 파일은 공공데이터포털에 없어 2022년 말 자료를 대신 싣습니다.",
-    "file": "tp-kr-2022.json"
-   }
-  ]
- },
- "kic": {
-  "gl": [
-   {
-    "base": "2026-09-30",
-    "published": "2026-11-13",
-    "unit": "USD",
-    "third": "shares",
-    "n": 659,
-    "total": 53001793674,
-    "source": "미국 SEC 13F 보고서 (한국투자공사(KIC) 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1441689/000119312526459217/0001193125-26-459217-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "kic-gl-2026-09.json"
-   },
-   {
-    "base": "2025-12-31",
-    "published": "2026-02-13",
-    "unit": "USD",
-    "third": "shares",
-    "n": 692,
-    "total": 50800916427,
-    "source": "미국 SEC 13F 보고서 (한국투자공사(KIC) 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1441689/000119312526049826/0001193125-26-049826-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "kic-gl-2025-12.json"
-   },
-   {
-    "base": "2024-12-31",
-    "published": "2025-02-12",
-    "unit": "USD",
-    "third": "shares",
-    "n": 726,
-    "total": 42177380848,
-    "source": "미국 SEC 13F 보고서 (한국투자공사(KIC) 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1441689/000095012325001668/0000950123-25-001668-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "kic-gl-2024-12.json"
-   },
-   {
-    "base": "2023-12-31",
-    "published": "2024-02-13",
-    "unit": "USD",
-    "third": "shares",
-    "n": 745,
-    "total": 38082694294,
-    "source": "미국 SEC 13F 보고서 (한국투자공사(KIC) 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1441689/000095012324001626/0000950123-24-001626-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "kic-gl-2023-12.json"
    }
   ]
  },
@@ -222,42 +90,6 @@
     "url": "https://www.sec.gov/Archives/edgar/data/1608046/000119312526456954/0001193125-26-456954-index.htm",
     "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
     "file": "nps13f-gl-2026-09.json"
-   },
-   {
-    "base": "2025-12-31",
-    "published": "2026-02-10",
-    "unit": "USD",
-    "third": "shares",
-    "n": 561,
-    "total": 135066881342,
-    "source": "미국 SEC 13F 보고서 (국민연금 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1608046/000160804626000001/0001608046-26-000001-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "nps13f-gl-2025-12.json"
-   },
-   {
-    "base": "2024-12-31",
-    "published": "2025-02-05",
-    "unit": "USD",
-    "third": "shares",
-    "n": 550,
-    "total": 105669449414,
-    "source": "미국 SEC 13F 보고서 (국민연금 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1608046/000160804625000001/0001608046-25-000001-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "nps13f-gl-2024-12.json"
-   },
-   {
-    "base": "2023-12-31",
-    "published": "2024-02-07",
-    "unit": "USD",
-    "third": "shares",
-    "n": 513,
-    "total": 71811256459,
-    "source": "미국 SEC 13F 보고서 (국민연금 제출)",
-    "url": "https://www.sec.gov/Archives/edgar/data/1608046/000160804624000003/0001608046-24-000003-index.htm",
-    "note": "미국 증시 상장 주식·ETF만 담긴 신고입니다. 미국 외 나라 주식과 채권·대체투자는 빠져 있습니다.",
-    "file": "nps13f-gl-2023-12.json"
    }
   ]
  }

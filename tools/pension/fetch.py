@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""연기금 주식 보유 공시 원본 수집 (GitHub Actions에서 실행, 결과는 pension-data 브랜치에만 저장)
- - 국민연금: 기금운용본부 연간공시 게시판의 '국내주식/해외주식 종목별 투자 현황' 최근 3개 연도 PDF
- - 공무원연금·사학연금·국민연금: 공공데이터포털 파일데이터 최신본 + 과거본
- - 군인연금은 종목별 공시를 찾지 못해 제외 (2026-12-25)
+"""국민연금 주식 보유 공시 원본 수집 (GitHub Actions에서 실행, 결과는 pension-data 브랜치에만 저장)
+ - 기금운용본부 연간공시 게시판의 '국내주식/해외주식 종목별 투자 현황' 최근 3개 연도 PDF
+ - 공공데이터포털 국내주식 CSV(대조용), 대량보유 보고내역 CSV
 """
 import requests, os, re, json, time, html
 YEARS = 3
@@ -21,7 +20,7 @@ def save(name, data, **meta):
     open(f'{OUT}/{name}', 'wb').write(data)
     manifest.append(dict(file=name, bytes=len(data), **meta)); print('저장', name, len(data), meta)
 
-# 1) 국민연금 기금운용본부
+# 1) 기금운용본부
 N = 'https://fund.nps.or.kr'
 found = {}
 for p in range(1, 13):
@@ -44,7 +43,7 @@ for (dom, y), (sn, title) in sorted(found.items()):
 
 # 2) 공공데이터포털
 D = 'https://www.data.go.kr'
-for key, pk in [('nps', '3070507'), ('tp', '15045826'), ('geps', '15049692'), ('nps5pct', '15106890')]:
+for key, pk in [('nps', '3070507'), ('nps5pct', '15106890')]:
     r = req('GET', f'{D}/data/{pk}/fileData.do')
     if not r: continue
     dpk = re.search(r'name="publicDataDetailPk" value="([^"]+)"', r.text)[1]

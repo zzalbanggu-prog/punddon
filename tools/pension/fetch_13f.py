@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""미국 SEC 13F 보유내역 수집 — 한국투자공사(KIC)·국민연금(NPS). 최근 12개 분기 + 정정본 표시."""
+"""미국 SEC 13F 보유내역 수집 — 국민연금(NPS). 최근 12개 분기 + 정정본 표시."""
 import requests, json, os, re, time
 import xml.etree.ElementTree as ET
 OUT = 'out'; os.makedirs(OUT, exist_ok=True)
@@ -14,7 +14,7 @@ def find(name):
     if not r: return []
     t = r.text
     return re.findall(r'<cik>(\d+)</cik>', t, re.I) + re.findall(r'CIK=(\d{10})', t)
-for key, name, must in [('kic', 'korea investment corp', 'korea investment'), ('nps13f', 'national pension service', 'national pension service')]:
+for key, name, must in [('nps13f', 'national pension service', 'national pension service')]:
     for cik in dict.fromkeys(find(name)):
         r = get(f'https://data.sec.gov/submissions/CIK{int(cik):010d}.json')
         if not r: continue

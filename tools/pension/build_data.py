@@ -106,3 +106,33 @@ for m in ('kr', 'gl'):
 for k in index:
     for m in index[k]: index[k][m].sort(key=lambda x: x['base'], reverse=True)
 (OUT / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding='utf-8')
+# 5% 이상 대량보유 보고(분기 공시 PDF) → 올해 지분 방향, 지난 전략 검증
+def nz(s):
+    s = re.sub(r'\(주\)?|㈜|주식회사|\(유\)', '', s)
+    for a, b in (x.split('=') for x in '에이치디=HD 에이치에스=HS 에이치엘=HL 씨제이=CJ 엘에스=LS 엘지=LG 에스케이=SK 지에스=GS 케이티=KT 케이씨씨=KCC 디비=DB 디엘=DL 비지에프=BGF 엔에이치=NH 비엔케이=BNK 에이치엠엠=HMM 엘엑스=LX 오씨아이=OCI'.split()): s = s.replace(a, b)
+    return re.sub(r'[\s.&·,()-]', '', s).lower()
+CODE = dict(x.split('=') for x in '''047810=한국항공우주 001450=현대해상 001820=삼화콘덴서 005300=롯데칠성 007340=DN오토모티브 030190=NICE평가정보 035420=NAVER 036570=엔씨소프트 074600=원익QnC 079550=LIG넥스원 085620=미래에셋생명 088350=한화생명 120110=코오롱인더 141080=리가켐바이오 171090=선익시스템 195940=HK이노엔 294870=HDC현대산업개발 395400=SK리츠 015760=한국전력 022100=포스코DX 053690=한미글로벌 181710=NHN 218410=RFHIC 450080=에코프로머티 105560=KB금융 006060=화승인더 025540=한국단자 095340=ISC 240810=원익IPS 361610=SK아이이테크놀로지 035900=JYP~Ent. 052690=한전기술'''.replace('\n', ' ').split())
+HK = json.loads((OUT / 'nps-hist-kr.json').read_text()); HR = HK['rows']; idx = {nz(k): k for k in HR}
+big = {}; srcs = []; miss = {}
+for f, m in sorted(man.items()):
+    if not re.match(r'nps_big_\d_\d+\.pdf', f): continue
+    t = subprocess.run(['pdftotext', '-layout', str(RAW / f), '-'], capture_output=True, text=True, check=True).stdout; nos = []
+    for l in t.split('\n'):
+        if not re.search(r'\d{4}-\d\d-\d\d', l): continue
+        q = re.match(r'\s*(\d+)\s+([0-9A-Z]{6})\s+(.+?)\s+(\d{4}-\d\d-\d\d)\s+([\d.]+)\s*$', l); assert q, f'{f}: 못 읽은 줄 {l}'
+        nos.append(int(q[1])); k = CODE.get(q[2], '').replace('~', ' ') or idx.get(nz(q[3]))
+        if k in HR: big.setdefault(k, []).append([q[4], float(q[5]), q[2]])
+        else: miss[q[2]] = q[3]
+    assert nos == list(range(1, len(nos) + 1)), f'{f}: 순번이 빠짐'
+    srcs.append(dict(title=m['title'], published=m['published'], n=len(nos)))
+print('대량보유', [(s['title'], s['n']) for s in srcs], '연결', len(big), '연말 공시에 없는 회사', miss)
+cs = {}
+for k, v in big.items():
+    assert len({x[2] for x in v}) == 1, k; assert cs.setdefault(v[0][2], k) == k, (k, v[0][2])
+Y = HK['years'][-1]; ok = {k: v for k, v in HR.items() if all(v) and min(x[2] for x in v) >= 1 and v[1][0] >= 500}
+def med(ks): x = sorted(((HR[k][2][0] / HR[k][2][2]) / (HR[k][1][0] / HR[k][1][2]) - 1) * 100 for k in ks); n = len(x); return [n, round((x[(n - 1) // 2] + x[n // 2]) / 2, 1)]
+g = {k: round(v[1][2] - v[0][2], 2) for k, v in ok.items()}
+test = dict(all=med(ok), up=med(k for k in g if g[k] >= .5), flat=med(k for k in g if abs(g[k]) < .5), down=med(k for k in g if g[k] <= -.5))
+gone = sorted(k for k, v in big.items() if max(v)[1] == 0)  # 합병 등으로 0%가 된 종목은 추리기에서 제외
+(OUT / 'nps-big.json').write_text(json.dumps(dict(year=Y + 1, sources=srcs, last=max(x[0] for v in big.values() for x in v), test=test, gone=gone, rows={k: [x[:2] for x in sorted(v)] for k, v in big.items()}), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+print('검증', test, '제외', gone)

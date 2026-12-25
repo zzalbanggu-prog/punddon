@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="ko"><head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes,minimum-scale=1.0">
+	<meta name="Description" content="">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="">
+	<meta property="og:description" content="">
+	<meta property="og:image" content="">
+	<meta property="og:url" content="">
+	<meta property="og:site_name" content="">
+	<meta name="Keywords" content="">
+	<meta name="Author" content="">
+	<meta name="robots" content="">
+	<meta name="format-detection" content="telephone=no">
+
+	<title>ALIO : 공공기관 경영정보 공개시스템</title>
+	<style>
+		[v-cloak] > * {
+			display: none;
+		}
+	</style>
+	<script>
+        //global 변수 정의
+        var GB_ctPath = "";			// 컨텍스트 경로
+        var GB_ctResPath = "/resources";		// 컨텍스트 + 리소스 경로
+        var GB_resPath = "";
+        var GB_alioYear = "2026"; // 알리오년도
+	</script>
+
+	<script src="/resources/js/jquery/jquery-1.11.1.min.js"></script>
+    <script src="/resources/js/lib/slick.js"></script>
+
+	<script src="/resources/vue/manifest.js?v=202109131"></script>
+	<script src="/resources/vue/vendor.js?v=202109131"></script>
+	<script src="/resources/vue/app.js?v=20230811"></script>
+
+	<script src="/resources/js/page/portal/alioUtils.js?v=2026080601"></script>
+	<script src="/resources/js/page/portal/downloadUtils.js?v=202109131"></script>
+    <script src="/resources/js/lib/jquery-ui.js"></script>
+	<script src="/resources/js/lib/select2.min.js"></script>
+
+	<link rel="shortcut icon" href="/resources/portal/images/common/favicon.ico" type="image/x-icon">
+    <link type="text/css" rel="stylesheet" href="/resources/portal/css/lib/slick.css">
+	<link type="text/css" rel="stylesheet" href="/resources/portal/css/common.css">
+	<!-- 공시 상세보고서 스타일적용시 필요 -->
+	<link type="text/css" rel="stylesheet" href="/resources/portal/css/report_new.css">
+	<link type="text/css" rel="stylesheet" href="/resources/portal/css/lib/select2.min.css">
+	
+	<script>
+		Vue.config.devtools = true;
+	</script>
+</head>
+
+<body style="overflow-x: hidden;">
+	
+		
+		<!-- head Start -->
+		<!-- head End -->
+		
+		<!-- body Start -->
+		<div id="popup" style="padding-bottom: 0; width:825px;">
+    <div class="pop-head">
+        <h1>통계 다운로드</h1>
+    </div>
+    <div class="pop-cont">
+        <div class="stat-download-wrap">
+            <p class="txt1">2026년 지정된 공공기관의 자료를 받아 보실 수 있습니다.</p>
+            <p class="txt2">
+                <span>통계 다운로드</span>에서 제공하는 데이터는 전일까지 기관이 공시한 데이터이며, 수정공시 등으로 인하여 재공시 대기중인 기관의 데이터는 포함되지 않을 수 있습니다.
+            </p>
+            <div class="download-list-area"><ul><li><p class="tit">임직원수</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">신규채용 현황</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">임원 연봉</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">직원 평균보수</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">기관장업무추진비</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">복리후생비</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">그 밖의 복리후생제도 등의 운영 현황</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">일가정 양립 지원제도 운영 현황</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">법인세</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">수입지출현황</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li> <li><p class="tit">공기업 반기 재정현황</p> <p class="bt"><a href="javascript:void(0);"><span>엑셀 다운로드</span></a></p></li></ul></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var app = new Vue({
+        el: '.download-list-area',
+        created: function () {
+        	$("body").css("overflow-x","hidden");
+        },
+        methods: {
+            downStatisticsFile: function (fileCode) {
+                // var params = {
+                //     fileCode: filecode
+                // };
+                // this.fileDownloadService('/statistics/statisticsFile.json', params);
+
+                var downFile = fileCode + '.xlsx';
+                var saveName = '';
+
+                if ("excelDrop2020" == fileCode) {
+                    saveName = "임직원수현황.xlsx";
+                    
+                } else if ("excelDrop2040" == fileCode) {
+                    saveName = "신규채용현황.xlsx";
+                    
+                } else if ("excelDrop20501" == fileCode) {
+                    saveName = "임원연봉.xlsx";
+                    
+                } else if ("excelDrop20601" == fileCode) {
+                    saveName = "직원평균보수현황.xlsx";
+                    
+                } else if ("excelDrop20701" == fileCode) {
+                    saveName = "기관장업무추진비.xlsx";
+
+                } else if ("excelDrop20801" == fileCode) {
+                    saveName = "복리후생비.xlsx";
+                    
+                } else if ("excelDrop63701" == fileCode) {
+                    saveName = "그밖의_복리후생제도_등의_운영현황.xlsx";
+                    
+                } else if ("excelDrop21401" == fileCode) {
+                    saveName = "일가정_양립_지원제도_운영현황.xlsx";
+                    
+                } else if ("excelDrop31401" == fileCode) {
+                    saveName = "수입지출현황.xlsx";
+                    
+                } else if ("excelDrop32211" == fileCode) {
+                    saveName = "법인세정보.xlsx";
+                    
+                } else if ("excelDropHalf" == fileCode) {
+                    this.formLocation('/download/statisticsHalf.json');
+                    return false;
+                }
+
+                downStatisticsExcel(saveName, downFile);
+            },
+        }
+    });
+</script>
+<!-- body Start -->
+		
+		<!-- footer Start -->
+		<div id="loadingBar" style="transition: none 0s ease 0s; opacity: 1; display:none;"> 
+	<div class="bar" role="bar" style="transform: translate3d(-92%, 0px, 0px); transition: all 200ms ease 0s;"> 
+		<div class="peg"></div> 
+	</div> 
+	<div class="spinner" role="spinner"> 
+		<div class="spinner-icon"></div> 
+		<button type="button" class="cancel-bt" id="nprogressCancelBt">취소하기</button> 
+	</div>
+</div><!-- footer Start -->
+		
+	
+
+</body></html>

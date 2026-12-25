@@ -1,0 +1,27 @@
+name: 사립초 학비 데이터 수집
+on:
+  workflow_dispatch:
+  push:
+    branches: [private-school-fetch]
+    paths: ['tools/fetch_private.py', '.github/workflows/private.yml']
+permissions:
+  contents: write
+concurrency: private
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet openpyxl
+      - run: python3 tools/fetch_private.py
+        env:
+          SCHOOLINFO_API_KEY: ${{ secrets.SCHOOLINFO_API_KEY }}
+      - name: private-data 브랜치에만 저장 (사이트에는 반영하지 않음)
+        run: |
+          cd out
+          git init -q -b private-data
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "학교알리미 수집 결과"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" private-data

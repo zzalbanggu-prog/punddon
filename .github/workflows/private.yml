@@ -17,11 +17,11 @@ jobs:
       - run: python3 tools/fetch_private.py
         env:
           IDF: 1345f6b0-f03b-48a3-9df1-d7231e95f97a
-      - name: private-probe 브랜치에만 저장 (사이트에는 반영하지 않음)
+      - name: private-detail 브랜치에만 저장 (사이트에는 반영하지 않음)
         run: |
           cd out
-          git init -q -b private-probe
+          git init -q -b private-detail
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add . && git commit -qm "학교알리미 수집 결과"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" private-probe
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" private-detail

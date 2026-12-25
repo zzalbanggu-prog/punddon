@@ -17,7 +17,7 @@ jobs:
       - run: python3 tools/pension/fetch.py
       - name: 빠진 파일이 있으면 멈춤 (이전 원본 보존)
         run: |
-          for p in 'nps_kr_*.pdf:3' 'nps_gl_*.pdf:3' 'dg_nps_*.csv:3' 'nps13f.json:1'; do
+          for p in 'nps_kr_*.pdf:3' 'nps_gl_*.pdf:3' 'dg_nps_*.csv:3' 'nps13f.json:1' 'nps_big_*:4'; do
             n=$(ls out/${p%%:*} 2>/dev/null | wc -l); echo "${p%%:*} $n개"; [ "$n" -ge "${p##*:}" ] || exit 1; done
       - name: pension-data 브랜치에만 저장 (사이트에는 반영하지 않음)
         run: |

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """국민연금 주식 보유 공시 원본 수집 (GitHub Actions에서 실행, 결과는 pension-data 브랜치에만 저장)
  - 기금운용본부 연간공시 게시판의 '국내주식/해외주식 종목별 투자 현황' 최근 3개 연도 PDF
+ - 같은 게시판 분기 공시의 5% 이상 대량보유 보고내역 최근 4개 분기
  - 공공데이터포털 국내주식 CSV(대조용), 대량보유 보고내역 CSV
 """
 import requests, os, re, json, time, html
@@ -40,6 +41,26 @@ for (dom, y), (sn, title) in sorted(found.items()):
         if f:
             ext = 'pdf' if f.content[:4] == b'%PDF' else 'xlsx' if f.content[:2] == b'PK' else 'bin'
             save(f'nps_{"kr" if dom=="국내" else "gl"}_{y}_{fsn}.{ext}', f.content, title=title, base=f'{y}-12-31', published=d[0].replace('/', '-') if d else None, post=sn)
+
+# 1-2) 분기 공시: 5% 이상 대량보유 보고내역 최근 4개 분기 (포털보다 석 달쯤 빠르다)
+big = []
+for cat in ('QUA', 'NON', 'MON'):
+    for p in range(1, 41):
+        r = req('GET', f'{N}/impa/edwmpblnt/getOHEF0001M0.do?cat={cat}&pageIndex={p}')
+        l = re.findall(r"fnc_goBbsDetail\('(\d+)'\);\">([^<]*)", r.text) if r else []
+        big += [(cat, sn, t.strip()) for sn, t in l if '대량보유' in t]
+        if not l or len(big) >= 4: break
+    if big: break
+print('대량보유 목록', big)
+for i, (cat, sn, title) in enumerate(big[:4]):
+    r = req('POST', f'{N}/impa/edwmpblnt/getOHEF0006M0.do', data={'tmpltdataSn': sn, 'cat': cat, 'pageIndex': '1'})
+    if not r: continue
+    d = re.search(r'\d{4}/\d{2}/\d{2}', r.text[r.text.find('등록일'):])
+    for fid, fsn in re.findall(r"fncAtchFileDownload\('([^']+)', *'(\d+)'\)", r.text):
+        f = req('GET', f'{N}/fileDown.do?atchFileId={fid}&atchFileSn={fsn}')
+        if f:
+            ext = 'pdf' if f.content[:4] == b'%PDF' else 'xlsx' if f.content[:2] == b'PK' else 'bin'
+            save(f'nps_big_{i}_{fsn}.{ext}', f.content, title=title, published=d[0].replace('/', '-') if d else None, post=sn)
 
 # 2) 공공데이터포털
 D = 'https://www.data.go.kr'

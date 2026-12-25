@@ -1,0 +1,302 @@
+{
+ "errors": [
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11470",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11470",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11470",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11470",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11470",
+    "apiType": "28",
+    "pbanYr": 2024,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11470",
+    "apiType": "28",
+    "pbanYr": 2024,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11530",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11530",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11530",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11530",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11530",
+    "apiType": "28",
+    "pbanYr": 2024,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11530",
+    "apiType": "28",
+    "pbanYr": 2024,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11560",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11560",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11560",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11560",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11560",
+    "apiType": "28",
+    "pbanYr": 2024,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11560",
+    "apiType": "28",
+    "pbanYr": 2024,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11620",
+    "apiType": "28",
+    "pbanYr": 2026,
+    "depthNo": "10",
+    "depthNo2": "1"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ],
+  [
+   {
+    "sidoCode": "11",
+    "sggCode": "11620",
+    "apiType": "28",
+    "pbanYr": 2025,
+    "depthNo": "20",
+    "depthNo2": "3"
+   },
+   "{\"resultCode\": \"fail\", \"resultMsg\": \"해당 시도 및 시군구에 데이터가 존재하지 않습니다.\"}"
+  ]
+ ],
+ "sheetnames": [
+  "학교기본정보(0)",
+  "수업일수 및 수업시수 현황(08)",
+  "자유학기제 운영에 관한 사항(04)",
+  "학교 현황(62)",
+  "성별 학생수(63)",
+  "학년별·학급별 학생수(09)",
+  "전·출입 및 학업중단 학생 수(10)",
+  "직위별 교원 현황(22)",
+  "자격종별 교원 현황(64)",
+  "표시과목별 교원 현황(24)",
+  "대상별 학교폭력 예방교육 실적(94)",
+  "입학생 현황(51)",
+  "학교용지 현황(16)",
+  "교사(校舍) 현황(17)",
+  "학생교육활동에 필요한 지원시설 현황(18)",
+  "학교시설 개방에 관한 사항(20)",
+  "학교회계 예·결산서(국공립)(27)",
+  "사립학교 교비회계 예·결산서(28)",
+  "학교발전기금(30)",
+  "환경위생관리 현황(42)",
+  "시설안전 점검 현황(44)",
+  "교복 구매 유형 및 단가(73)",
+  "교육운영 특색사업 계획(67)",
+  "장애인 편의시설 현황(21)",
+  "급식 실시 현황(34)",
+  "급식비 집행 실적(35)",
+  "보건관리 현황(38)",
+  "안전교육 계획 및 실시현황(43)",
+  "장학금 수혜 현황(55)",
+  "동아리 활동 현황(56)",
+  "학교도서관 현황(58)",
+  "방과후학교 운영 계획 및 운영ㆍ지원현황(59)",
+  "학생·학부모 상담계획 및 실시 현황(61)",
+  "직원 현황(68)",
+  "학생의 체력 증진에 관한 사항(90)"
+ ],
+ "sheets": {
+  "시도시군구코드 - 복사본": [
+   [
+    "시도시군구코드.xlsx",
+    "None",
+    "None",
+    "None"
+   ],
+   [
+    "None",
+    "None",
+    "None",
+    "None"
+   ],
+   [
+    "시도명",
+    "시도코드",
+    "시군구명",
+    "시군구코드"
+   ],
+   [
+    "전체",
+    "00",
+    "전체",
+    "00000"
+   ]
+  ]
+ },
+ "rows": {
+  "basic": 6775,
+  "bud2026": 73,
+  "set2026": 73,
+  "bud2025": 73,
+  "set2025": 73,
+  "bud2024": 73,
+  "set2024": 73,
+  "uni2026": 6197,
+  "uni2025": 6207
+ },
+ "private": 76,
+ "nerr": 1260
+}

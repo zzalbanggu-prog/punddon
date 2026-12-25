@@ -1,0 +1,2395 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 소셜로그인 정보 -->
+
+
+
+
+
+
+
+<script type="text/javascript">
+	function goJipyo40(hg_course_gb){
+		var hg_jongryu_gb = "2";
+		
+		if( 'single' == 'single' ){//현재 페이지에 load 된 공시 갯수가 1개일 경우
+			$("#goJipyoForm [name=TRANS_DT]").val( $("#select_trans_dt").text() );
+			
+			if(hg_jongryu_gb == "5") {
+				$("#goJipyoForm [name=HG_COURSE_GB]").val( hg_course_gb );
+			}else {
+				$("#goJipyoForm [name=HG_COURSE_GB]").val( hg_jongryu_gb );
+			}
+			
+			$("#jipyoTableBox").load("/ei/ss/pneiss_a03_s0p.do", $("#goJipyoForm").serializeArray(), function(res, status, xhr) {
+				$(".schoolinfo_table_twin").mCustomScrollbar({ 
+					axis:"x"
+				});
+				
+				$("#jipyoTableBox").attr('tabindex', -1).focus();
+				$("#jipyoTableBox").removeAttr('tabindex');
+			});
+			
+		}else{
+			$("#gongsiInfo40 #goJipyoForm [name=TRANS_DT]").val( $("#gongsiInfo40 #select_trans_dt").text() );
+			
+			if(hg_jongryu_gb == "5") {
+				$("#gongsiInfo40 #goJipyoForm [name=HG_COURSE_GB]").val( hg_course_gb );
+			}else {
+				$("#gongsiInfo40 #goJipyoForm [name=HG_COURSE_GB]").val( hg_jongryu_gb );
+			}
+			
+			$("#gongsiInfo40 #jipyoTableBox").load("/ei/ss/pneiss_a03_s0p.do", $("#gongsiInfo40 #goJipyoForm").serializeArray(), function(res, status, xhr) {
+				$(".schoolinfo_table_twin").mCustomScrollbar({ 
+					axis:"x"
+				});
+			});
+		}
+	}
+	
+	function viewDetail(){
+		document.getElementById("yesanSimple").style.display = "none";
+		document.getElementById("yesanDetail").style.display = "";
+		document.getElementById("btnDetail").style.display = "none";
+		document.getElementById("btnSimple").style.display = "";
+		var btnExcel = document.getElementById("btnExcel");
+		btnExcel.value = 'D';
+// 		parent.calcHeight("pneipp_frame");
+		
+	}
+	function viewSimple(){
+		document.getElementById("yesanSimple").style.display = "";
+		document.getElementById("yesanDetail").style.display = "none";
+		document.getElementById("btnSimple").style.display = "none";
+		document.getElementById("btnDetail").style.display = "";
+		var btnExcel = document.getElementById("btnExcel");
+		btnExcel.value = 'S';
+// 		parent.calcHeight("pneipp_frame");
+	}
+//엑셀출력 스크립트
+function open_excel(){
+	var excel = document.getElementById("excelprint");
+	var btnExcel = document.getElementById("btnExcel");
+	if(btnExcel.value == 'S'){
+		excel.ExcelData.value = $('#excel').html();
+		excel.ExcelData2.value = $('#excel2').html();
+		excel.ExcelData3.value = '';
+		excel.ExcelData4.value = '';
+		excel.ExcelDataN.value = $('#excelN').html();
+		excel.excelname.value = "사립학교 교비회계 예·결산서(간단히보기)"
+	} else if(btnExcel.value == 'D'){
+		excel.ExcelData.value = $('#exceldetail').html();
+		excel.ExcelData2.value = $('#exceldetail2').html();
+		excel.ExcelData3.value = $('#exceldetail3').html();
+		excel.ExcelData4.value = $('#exceldetail4').html();
+		excel.ExcelDataN.value = $('#excelN').html();
+		excel.excelname.value = "사립학교 교비회계 예·결산서(자세히보기)"
+		btnExcel.value = 'S';
+	}
+	excel.submit();
+}
+</script>
+<form id="srcForm" name="srcForm" method="post" action="/ei/pp/Pneipp_b40_s0p.do">
+	<input type="hidden" name="SHL_IDF_CD" value="dd2cf25c-0c9f-455d-9f2e-d559c571ff0b" />
+	<input type="hidden" name="HG_NM" value="동산초등학교" />
+	<input type="hidden" name="GS_BURYU_CD" value="JG200" />
+	<input type="hidden" name="GS_HANGMOK_CD" value="40" />
+	<input type="hidden" name="JG_BURYU_CD" value="JG070" />
+	<input type="hidden" name="JG_HANGMOK_CD" value="28" />
+	<input type="hidden" name="GS_HANGMOK_NO" value="7-나-1" />
+	<input type="hidden" name="GS_HANGMOK_NM" value="사립학교 교비회계 예·결산서" />
+	<input type="hidden" name="JG_YEAR" value="2026" />
+	<input type="hidden" name="JG_CHASU" value="3" />
+	<input type="hidden" name="GIJUN_DT" value="" />	
+	<input type="hidden" name="adminYN" value="N"/>
+	<input type="hidden" name="SORT" value="BR" />
+	<input type="hidden" name="POP_YN" value=""/>
+	<input type="hidden" name="PRE_JG_YEAR" value="2026" />
+	<input type="hidden" name="LOAD_TYPE" value="single" /><!-- 학교별공시, 관리자에서 호출하는지 구분  -->
+</form>
+<!-- 인근지역 학교비교 폼 추가 -->
+<form id="goJipyoForm" name="goJipyoForm" method="post">
+	<input type="hidden" name="SHL_IDF_CD" value="dd2cf25c-0c9f-455d-9f2e-d559c571ff0b" />
+	<input type="hidden" name="HG_JONGRYU_GB" value="02" />
+	<input type="hidden" name="HG_COURSE_GB" value="" />
+	<input type="hidden" name="HIGH_JONGRYU_GB" value="" />
+	<input type="hidden" name="GS_BURYU_CD" value="JG200" />
+	<input type="hidden" name="GS_HANGMOK_CD" value="40" />	
+	<input type="hidden" name="JG_BURYU_CD" value="JG070" />	
+	<input type="hidden" name="JG_HANGMOK_CD" value="28" />
+	<input type="hidden" id="GS_HANGMOK_NM" value="사립학교 교비회계 예·결산서" />
+	<input type="hidden" name="JG_YEAR" value="2026" />
+	<input type="hidden" name="JG_CHASU" value="3" />
+	<input type="hidden" name="SORT" value="BR" />
+	<input type="hidden" name="POP_YN" value=""/>
+	<input type="hidden" name="SULRIP_GB" value="3" />
+
+
+	<input type="hidden" name="JIPYO_CD" value="JG0702801" />
+	<input type="hidden" id="JIPYO_NM" value="학생1인당 교육비(세출)" />
+	<input type="hidden" name="JIPYO_COLUMN"  value="STDNT_ONE_PSNBY_EDCCT" />
+	<input type="hidden" id="JIPYO_DANWI"  value="원" />
+
+	<input type="hidden" name="JIPYO_CD" value="JG0702803" />
+	<input type="hidden" id="JIPYO_NM" value="학생1인당 학교세출교육비" />
+	<input type="hidden" name="JIPYO_COLUMN"  value="STDNT_ONE_STACT_SMTOT_AMT" />
+	<input type="hidden" id="JIPYO_DANWI"  value="원" />
+
+
+	
+	<input type="hidden" name="adminYN" value="N"/>
+</form>
+	<form id="excelprint" name="excelprint" method="post" action="/cm/include/ExcelPrint.do">
+		<input type="hidden" id="ExcelData" name="ExcelData" value="" />
+		<input type="hidden" id="ExcelData2" name="ExcelData2" value="" />
+		<input type="hidden" id="ExcelData3" name="ExcelData3" value="" />
+		<input type="hidden" id="ExcelData4" name="ExcelData4" value="" />
+		<input type="hidden" id="ExcelDataN" name="ExcelDataN" value="" />
+		<input type="hidden" name="excelname" value="사립학교 교비회계 예·결산서" />
+	</form>
+<div class="tabtt_wrap">
+	<p class="tabtt">7-나-1. 사립학교 교비회계 예·결산서</p>
+	<div class="fR">
+	    <div class="select-group">
+	    <label for="select_trans_dt">공시년월</label>
+	    <div class="select t4">
+	        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 소셜로그인 정보 -->
+
+
+
+
+<style>
+	.tabSelected_data .select.t4 {
+		max-width: none !important;
+</style>
+<script type="text/javascript">
+<!--
+	var focusChk = 0;
+	
+	function chgSelect40()
+	{	
+		
+		
+		 if( 'single' == 'single' ){//현재 페이지에 load 된 공시 갯수가 1개일 경우
+			var str = $('#select_trans_dt option:selected').val();
+			$('#srcForm input[name="JG_YEAR"]').val(str.substring(0,4));
+			$('#srcForm input[name="JG_CHASU"]').val(str.substring(4));
+		}else{
+			var str = $('#gongsiInfo40 #select_trans_dt option:selected').val();
+			console.log('gsHangmokCd : ', 40);
+			console.log('formName : ', srcForm);
+			$('#gongsiInfo40 #srcForm input[name="JG_YEAR"]').val(str.substring(0,4));
+			$('#gongsiInfo40 #srcForm input[name="JG_CHASU"]').val(str.substring(4));
+		}
+
+	}
+	
+	function goSelect40()
+	{	
+		var str = $('#select_trans_dt option:selected').val();
+		
+		 if( 'single' == 'single' ){//현재 페이지에 load 된 공시 갯수가 1개일 경우
+			$('#gongsiInfo').load($('#srcForm').prop('action'), $('#srcForm').serialize(), function(){
+				$(".schoolinfo_table").mCustomScrollbar({
+					axis:"x"
+				});
+			});
+		}else{
+			$('#gongsiInfo40').load($('#gongsiInfo40 #srcForm').prop('action'), $('#gongsiInfo40 #srcForm').serialize(), function(){
+				$(".schoolinfo_table").mCustomScrollbar({
+					axis:"x"
+				});
+				//엑셀다운로드, 인쇄하기 숨김
+				$('a').filter(":contains('엑셀다운로드')").hide();
+				$('a').filter(":contains('인쇄하기')").hide();
+			});
+		}
+	}
+//-->
+</script>
+<div class="custom-select-box">
+<select name="select_trans_dt" id="select_trans_dt"title="공시년월 선택" onchange="chgSelect40();" >
+
+	<option value="20263" selected>(3차) 2026년 09월</option>
+
+	<option value="20262" >(2차) 2026년 05월</option>
+
+	<option value="20253" >(3차) 2025년 09월</option>
+
+	<option value="20252" >(2차) 2025년 05월</option>
+
+	<option value="20243" >(3차) 2024년 09월</option>
+
+	<option value="20242" >(2차) 2024년 05월</option>
+
+</select>
+<div class="select-arrow"></div>
+</div><a href="javascript: goSelect40();" class="choicebtn mr0" title="선택">선택</a>
+	    </div>
+	    <a id="btnDetail" href="#none" class="btn" onclick="viewDetail(); return false">자세히 보기</a>
+	 	<a id="btnSimple" style="display:none;" href="#none" class="btn" onclick="viewSimple(); return false">간단히 보기</a>
+	 	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 소셜로그인 정보 -->
+
+
+
+
+<script type="text/javascript" src="/js/Printmade3.js"></script>
+
+<script>
+function printPage(printId) {
+	$(printId).printThis({
+		importCSS: true
+		, importStyle: true
+	});
+}
+</script>
+
+	<a href="javascript:;" class="btn mobile_hidden" onclick="printPage('.tabSelected_data')" title="인쇄하기"><i class="remixicon-printer-line"></i>인쇄하기</a>
+
+
+	 	<input type="hidden" id="btnExcel" name="btnExcel" value="S"/>
+	 	<a href="#none" class="btn" onclick="open_excel();"><i class="remixicon-file-excel-2-line"></i>엑셀다운로드</a>
+	    <!-- <a id="btnExcelDetail" href="#none" class="btn" onclick="open_exceldetail();"><i class="remixicon-file-excel-2-line"></i>엑셀다운로드</a>
+	    <a id="btnExcelSimple" style="display:none;" href="#none" class="btn" onclick="open_excel();"><i class="remixicon-file-excel-2-line"></i>엑셀다운로드</a> -->
+	</div>
+</div>
+	
+			<!-- 사용자가 선택한 Max 연도에 공시자료가 없으면 자료가 있는 가장 최근 연도의 공시자료를 보여준다는 도움말 출력 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 소셜로그인 정보 -->
+
+
+
+
+<!-- 간단히보기 전체 테이블 -->
+<div id="yesanSimple">
+			
+			<!-- 세입 -->
+            <!-- 엑셀 출력 범위 설정1  -->
+			
+	<div id="excel">
+		<div class="table_wrap">
+			<div class="table_title">
+				<p class="intt">세입</p>
+				<span class="unit">(단위: 원, %)</span>
+			</div>
+			<div class="schoolinfo_table_twin graytable">
+					<table>
+						<caption>사립학교 교비회계 예·결산서(세입)</caption>
+		             <!-- <table class="TableType1"> -->
+		 	             	<thead><tr><th style='width:10%' colspan='2' rowspan='2' scope='col'>구분</th><th style='width:35%' colspan='2' scope='col'>이전수입</th><th style='width:35%' colspan='2' scope='col'>자체수입</th><th style='width:10%' rowspan='2' scope='col'>기타</th><th style='width:15%' rowspan='2' scope='col'>합계</th></tr>
+<tr><th style='width:15%' scope='col'>정부이전수입</th><th style='width:15%' scope='col'>기타이전수입</th><th style='width:15%' scope='col'>학부모부담수입</th><th style='width:15%' scope='col'>행정활동수입</th></tr></thead>
+<tbody><tr><th style='width:5%' scope='row' rowspan='2'>예산</th><th style='width:5%' scope='row'>금액</th><td>0</td><td>30,000,000</td><td>6,950,060,000</td><td>57,300,000</td><td>0</td><td>7,037,360,000</td></tr>
+<tr><th style='width:5%' scope='row'>비율</th><td>0</td><td>0.4</td><td>98.8</td><td>0.8</td><td>0</td><td>100</td></tr>
+
+			             	</tbody>
+</table>
+</div>
+<div class='schoolinfo_table_twin yellowtable'>
+<table style='margin-top :20px;'><caption>사립학교 교비회계</caption>
+<thead><tr><th style='width:10%' colspan='2' rowspan='2' scope='col'>구분</th><th style='width:35%' colspan='2' scope='col'>이전수입</th><th style='width:35%' colspan='2' scope='col'>자체수입</th><th style='width:10%' rowspan='2' scope='col'>기타</th><th style='width:15%' rowspan='2' scope='col'>합계</th></tr>
+<tr><th style='width:15%' scope='col'>정부이전수입</th><th style='width:15%' scope='col'>기타이전수입</th><th style='width:15%' scope='col'>학부모부담수입</th><th style='width:15%' scope='col'>행정활동수입</th></tr></thead>
+<tr><th style='width:5%' scope='row' rowspan='2'>결산</th><th style='width:5%' scope='row'>금액</th><td>696,845,720</td><td>65,000,000</td><td>7,099,042,620</td><td>53,287,185</td><td>10,836,802</td><td>7,925,012,327</td></tr>
+<tr><th style='width:5%' scope='row'>비율</th><td>8.8</td><td>0.8</td><td>89.6</td><td>0.7</td><td>0.1</td><td>100</td></tr>
+	             	
+			             	
+					</table>
+					</div>
+			<!-- 엑셀 출력 범위 설정 끝 1 -->
+			 <!-- 결산출력시 -->
+				<span class="extra_info taL">※ 예산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일), 결산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일)</span>
+			
+			<span class="extra_info taL">※ 각 계정 비율  합계는 반올림의 합산으로 100.1 혹은 99.9 가 될 수  있음</span>
+			
+			
+			<span class="extra_info taL">※ 정부이전수입 : 중앙정부이전수입(관), 지방자치단체이전수입(관), 지방교육행정기관이전수입(관)</span>
+				
+			<span class="extra_info taL">※  재산수입 : 자산수입(관), 이자수입(관), 적립금수입(관), 금융자산회수(관)</span>
+								
+			<!-- 세입 끝 -->
+		</div>
+	</div>
+       <!-- 세출 -->
+       <!-- 엑셀 출력 범위 설정2  -->
+       
+     <div id="excel2">
+        <div class="table_wrap">
+			<div class="table_title">
+	       		<p class="intt">세출</p>
+	       		<span class="unit">(단위: 원, %)</span>
+	       	</div>
+	        <div class="schoolinfo_table_twin graytable">
+	        <table>
+	        	<caption>사립학교 교비회계 예·결산서(세출)</caption>
+	             <thead><tr><th style='width:10%' colspan='2' scope='col'>구분</th><th style='width:9%' scope='col'>인적자원 운용</th><th style='width:9%' scope='col'>학생복지/교육격차 해소</th><th style='width:9%' scope='col'>기본적 교육활동</th><th style='width:9%' scope='col'>선택적 교육활동</th><th style='width:9%' scope='col'>교육활동 지원</th><th style='width:9%' scope='col'>학교 일반운영</th><th style='width:9%' scope='col'>학교시설 확충</th><th style='width:9%' scope='col'>학교 재무활동</th><th style='width:9%' scope='col'>합계</th></tr></thead>
+<tbody><tr><th style='width:5%' scope='row' rowspan='2'>예산</th><th style='width:5%' scope='row'>금액</th><td>2,719,672,000</td><td>890,031,000</td><td>1,356,692,000</td><td>801,400,000</td><td>366,194,000</td><td>380,471,000</td><td>522,900,000</td><td>0</td><td>7,037,360,000</td></tr>
+<tr><th style='width:5%' scope='row'>비율</th><td>38.6</td><td>12.6</td><td>19.3</td><td>11.4</td><td>5.2</td><td>5.4</td><td>7.4</td><td>0</td><td>99.9</td></tr>
+
+	
+	             </tbody>
+</table>
+</div>
+<div class='schoolinfo_table_twin yellowtable'>
+<table style='margin-top :20px;'><caption>사립학교 교비회계</caption>
+<thead><tr><th style='width:10%' colspan='2' scope='col'>구분</th><th style='width:9%' scope='col'>인적자원 운용</th><th style='width:9%' scope='col'>학생복지/교육격차 해소</th><th style='width:9%' scope='col'>기본적 교육활동</th><th style='width:9%' scope='col'>선택적 교육활동</th><th style='width:9%' scope='col'>교육활동 지원</th><th style='width:9%' scope='col'>학교 일반운영</th><th style='width:9%' scope='col'>학교시설 확충</th><th style='width:9%' scope='col'>학교 재무활동</th><th style='width:9%' scope='col'>합계</th><th style='width:9%' scope='col'>학생 1인당 평균 세출 결산 총액</th></tr></thead>
+<tr><th style='width:5%' scope='row' rowspan='2'>결산</th><th style='width:5%' scope='row'>금액</th><td>2,623,422,850</td><td>1,565,571,670</td><td>1,392,292,405</td><td>902,447,730</td><td>418,826,925</td><td>449,734,302</td><td>563,480,620</td><td>0</td><td>7,915,776,502</td><td>14,992,001</td></tr>
+<tr><th style='width:5%' scope='row'>비율</th><td>33.1</td><td>19.8</td><td>17.6</td><td>11.4</td><td>5.3</td><td>5.7</td><td>7.1</td><td>0</td><td>100</td><td>-</td></tr>
+	  
+	             </table>
+	        
+			</div>
+		
+			<!-- 엑셀 출력 범위 설정 끝2 -->
+			 <!-- 결산출력시 -->
+				<span class="extra_info taL">※ 시설 관련비용 및 교직원 인건비(사립학교 해당)가 포함되어 학교 간 차이가 발생 될 수 있음<br>
+				                                                                                                     ※ 예산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일), 결산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일)</span>
+				<span class="extra_info taL">※ 각 계정 비율  합계는 반올림의 합산으로 100.1 혹은 99.9 가 될 수  있음</span>
+		<!-- <div>※ 학생 1인당 교육비 : <=Integer.parseInt(jgYear)-1%>학년도 세출예산, <=Integer.parseInt(jgYear)-1%>학년도 세출결산 기준</div> -->			
+				                         
+		</div>
+	</div>
+</div>
+<!-- 세출끝 --> 
+<!-- 간단히보기 전체 테이블 끝 -->
+<!-- 자세히보기 전체 테이블  -->
+<div id="yesanDetail" style="display:none;">	 
+	<!-- 두개 테이블 한줄 출력 -->
+	<div class="wrap_box boxin2">
+          <!-- 세입예산 -->
+          <!-- 왼쪽 출력 -->
+       <div class="box poR">
+          <!-- 엑셀 출력 범위 설정3  -->
+	
+           <div id="exceldetail">
+           	<div class="boxct">
+	           	<div class="table_wrap">
+	           		<div class="table_title">
+		            	<p class="intt boxin2tt">세입예산</p>
+						<span class="unit">(단위: 원)</span>
+					</div>
+				<div class="schoolinfo_table_twin graytable">
+				<table>
+				<caption>사립학교 교비회계 예·결산서(세입예산)</caption>
+				<thead>
+					<tr>
+						<th scope="colgroup" colspan="4">과목</th>
+						<th scope="col" rowspan="2" style="width:20%">금액</th>
+					</tr>			
+					<tr>
+						<th scope='col'>장</th>
+						<th scope="col">관</th>
+						<th scope="col">항</th>
+						<th scope="col">목</th>
+					</tr>
+				</thead>
+				<tbody>
+			
+				<tr>
+					<th class='taL' colspan='4'>이전수입</th>
+					
+					
+					
+					<td class="TaR">30,000,000</td>
+				</tr>
+			
+				<tr>
+					<th class='taL' rowspan='25'>&nbsp;</th>
+					<th class='taL' colspan='3'>중앙정부이전수입</th>
+					
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='2'>&nbsp;</th>
+					<th class='taL' colspan='2'>국고보조금</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>국고보조금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' colspan='3'>지방자치단체이전수입</th>
+					
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='6'>&nbsp;</th>
+					<th class='taL' colspan='2'>비법정이전수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='2'>&nbsp;</th>
+					<th class='taL'>광역지방자치단체전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>기초지방자치단체전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>교육경비보조금</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='2'>&nbsp;</th>
+					<th class='taL'>광역지방자치단체전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>기초지방자치단체전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' colspan='3'>지방교육행정기관이전수입</th>
+					
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='4'>&nbsp;</th>
+					<th class='taL' colspan='2'>교육비특별회계전입금수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>사립학교보조금수입</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>기금회계전입금수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>기금회계전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' colspan='3'>기타이전수입</th>
+					
+					
+					<td class="TaR">30,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='9'>&nbsp;</th>
+					<th class='taL' colspan='2'>사학법인이전수입</th>
+					
+					<td class="TaR">30,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='2'>&nbsp;</th>
+					<th class='taL'>법인법정부담금</th>
+					<td class="TaR">30,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>법인이전수입</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>학교회계간이전수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='3'>&nbsp;</th>
+					<th class='taL'>학교발전기금전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>다른학교회계전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>기타학교회계전입금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>기타공공이전수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>기타공공지원금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					<th class='taL' colspan='4'>자체수입</th>
+					
+					
+					
+					<td class="TaR">7,007,360,000</td>
+				</tr>
+			
+				<tr>
+					<th class='taL' rowspan='31'>&nbsp;</th>
+					<th class='taL' colspan='3'>학부모부담수입</th>
+					
+					
+					<td class="TaR">6,950,060,000</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='17'>&nbsp;</th>
+					<th class='taL' colspan='2'>등록금</th>
+					
+					<td class="TaR">4,943,600,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='3'>&nbsp;</th>
+					<th class='taL'>입학금</th>
+					<td class="TaR">110,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>수업료</th>
+					<td class="TaR">4,833,600,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>학교운영지원비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>수익자부담수입</th>
+					
+					<td class="TaR">2,006,460,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='12'>&nbsp;</th>
+					<th class='taL'>급식비</th>
+					<td class="TaR">45,100,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>방과후학교활동비</th>
+					<td class="TaR">740,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>현장체험학습비</th>
+					<td class="TaR">202,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>청소년단체활동비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>졸업앨범비</th>
+					<td class="TaR">9,600,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>교과서비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>기숙사비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>기타수익자부담수입</th>
+					<td class="TaR">1,009,760,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>누리과정비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>교복구입비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>운동부운영비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>돌봄활동운영비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' colspan='3'>행정활동수입</th>
+					
+					
+					<td class="TaR">57,300,000</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='12'>&nbsp;</th>
+					<th class='taL' colspan='2'>사용료및수수료</th>
+					
+					<td class="TaR">20,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>사용료및수수료</th>
+					<td class="TaR">20,000,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>자산수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>자산매각대</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>적립금처분수입</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>적립금처분수입</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>보증금회수</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>보증금회수</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>기타행정활동수입</th>
+					
+					<td class="TaR">37,300,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='3'>&nbsp;</th>
+					<th class='taL'>지난년도수입</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>이자수입</th>
+					<td class="TaR">7,300,000</td>
+				</tr>
+			
+				<tr>
+					
+					
+					
+					<th class='taL'>기타행정활동수입</th>
+					<td class="TaR">30,000,000</td>
+				</tr>
+			
+				<tr>
+					<th class='taL' colspan='4'>기타수입</th>
+					
+					
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					<th class='taL' rowspan='7'>&nbsp;</th>
+					<th class='taL' colspan='3'>전년도이월금</th>
+					
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					<th class='taL' rowspan='6'>&nbsp;</th>
+					<th class='taL' colspan='2'>순세계잉여금</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>순세계잉여금</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>정산대상재원사용잔액</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>정산대상재원사용잔액</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' colspan='2'>이월금</th>
+					
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					
+					
+					<th class='taL' rowspan='1'>&nbsp;</th>
+					<th class='taL'>이월사업비</th>
+					<td class="TaR">0</td>
+				</tr>
+			
+				<tr>
+					<th scope="row" colspan="4">세입합계</th>
+					<td class="TaR">7,037,360,000</td>
+				</tr>			
+			
+			</table>
+				</div>
+				<!-- 엑셀 출력 범위 설정 끝 3 -->
+				 <!-- 결산출력시 -->
+					<span class="extra_info taL">※ 예산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일)</span>
+				
+				</div>
+				</div>
+			</div>
+	   </div>
+		<!-- //왼쪽 출력 -->
+		<!-- 세입예산 끝 -->
+		
+		<!-- 세출예산 -->
+		<!-- 오른쪽 출력 -->
+		<div class="box poR">
+		 <!-- 엑셀 출력 범위 설정4  -->
+		
+          <div id="exceldetail2">
+	         <div class="boxct">
+	            <div class="table_wrap">
+	            	<div class="table_title">
+			            <p class="intt boxin2tt">세출예산</p>
+		            	<span class="unit">(단위: 원)</span>
+		            </div>
+	           	<div class="schoolinfo_table_twin graytable">
+	                <table>
+	                <caption>사립학교 교비회계 예·결산서(세출예산)</caption>
+					<thead>
+					
+					<tr>
+						<th scope="colgroup" colspan="2">정책단위사업</th>
+						<th scope="col" rowspan="2" style="width:20%">금액</th>
+					</tr>			
+					<tr>
+						<th scope="col">정책사업</th>
+						<th scope="col">단위사업</th>
+					</tr>				
+					
+					</thead>
+					<tbody>
+				
+					<tr>
+						<th class='taL' colspan='2'>인적자원 운용</th>
+						
+						
+						
+						<td class="TaR">2,719,672,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='3'>&nbsp;</th>
+						
+						
+						<th class='taL'>교직원보수</th>
+						<td class="TaR">2,331,774,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>기타 교직원 보수</th>
+						<td class="TaR">40,168,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>교직원 복지 및 역량강화</th>
+						<td class="TaR">347,730,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>학생복지/교육격차 해소</th>
+						
+						
+						
+						<td class="TaR">890,031,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='5'>&nbsp;</th>
+						
+						
+						<th class='taL'>급식 관리</th>
+						<td class="TaR">103,380,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>기숙사 관리</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>보건관리</th>
+						<td class="TaR">50,723,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>교육격차 해소</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>학생복지</th>
+						<td class="TaR">735,928,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>기본적 교육활동</th>
+						
+						
+						
+						<td class="TaR">1,356,692,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='3'>&nbsp;</th>
+						
+						
+						<th class='taL'>교과 활동</th>
+						<td class="TaR">1,043,692,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>창의적 체험활동</th>
+						<td class="TaR">313,000,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>자유학기(년) 활동</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>선택적 교육활동</th>
+						
+						
+						
+						<td class="TaR">801,400,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='6'>&nbsp;</th>
+						
+						
+						<th class='taL'>방과후학교 운영</th>
+						<td class="TaR">740,000,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>직업교육</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>국제교육</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>독서활동</th>
+						<td class="TaR">61,400,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>교기육성</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>기타 선택적 교육활동</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>교육활동 지원</th>
+						
+						
+						
+						<td class="TaR">366,194,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='5'>&nbsp;</th>
+						
+						
+						<th class='taL'>교무업무 운영</th>
+						<td class="TaR">314,694,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>생활지도 운영</th>
+						<td class="TaR">1,500,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>연구학교 운영</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>학습지원실 운영</th>
+						<td class="TaR">50,000,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>교육여건 개선</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>학교 일반운영</th>
+						
+						
+						
+						<td class="TaR">380,471,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='3'>&nbsp;</th>
+						
+						
+						<th class='taL'>학교기관운영</th>
+						<td class="TaR">77,707,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>시설 장비 유지</th>
+						<td class="TaR">297,264,000</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>학교운영 협력</th>
+						<td class="TaR">5,500,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>학교시설 확충</th>
+						
+						
+						
+						<td class="TaR">522,900,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='1'>&nbsp;</th>
+						
+						
+						<th class='taL'>시설확충 및 개선</th>
+						<td class="TaR">522,900,000</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' colspan='2'>학교 재무활동</th>
+						
+						
+						
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						<th class='taL' rowspan='2'>&nbsp;</th>
+						
+						
+						<th class='taL'>반환금</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						
+						
+						
+						<th class='taL'>예비비</th>
+						<td class="TaR">0</td>
+					</tr>
+				
+					<tr>
+						<th colspan="2">세출합계</th>
+						<td class="TaR">7,037,360,000</td>
+					</tr>			
+				
+				</tbody>
+				</table>
+				</div>
+				<!-- 엑셀 출력 범위 설정 끝 4 --> 
+				 <!-- 결산출력시 -->
+					<span class="extra_info taL">※ 예산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일)</span>
+				
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //오른쪽 출력 -->
+		<!-- 세출예산 끝 -->	
+		<!-- //두개 테이블 한줄 출력 -->
+		
+		<!-- 두개 테이블 한줄 출력 -->
+		<!-- 세입결산 -->
+		<!-- 왼쪽 출력 -->
+		<div class="box poR">
+            <!-- 엑셀 출력 범위 설정5  -->
+		
+           <div id="exceldetail3">
+           	<div class="boxct">
+	            <div class="table_wrap">
+	            	<div class="table_title">
+			            <p class="intt boxin2tt">세입결산</p>
+		            	<span class="unit">(단위: 원)</span>
+		            </div>
+	               <div class="schoolinfo_table_twin graytable">
+	                  <table>
+	                  <caption>사립학교 교비회계 예·결산서(세입결산)</caption>
+						<thead>
+							<tr>
+								<th scope="colgroup" colspan="4">과목</th>
+								<th scope="col" rowspan="2" style="width:20%">금액</th>
+							</tr>			
+							<tr>
+								<th scope='col'>장</th>
+								<th scope="col">관</th>
+								<th scope="col">항</th>
+								<th scope="col">목</th>
+							</tr>
+						</thead>
+						<tbody>
+					
+						<tr>
+							<th class='taL' colspan='4'>이전수입</th>
+							
+							
+							
+							<td class="TaR">761,845,720</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='25'>&nbsp;</th>
+							<th class='taL' colspan='3'>중앙정부이전수입</th>
+							
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='2'>&nbsp;</th>
+							<th class='taL' colspan='2'>국고보조금</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>국고보조금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' colspan='3'>지방자치단체이전수입</th>
+							
+							
+							<td class="TaR">66,046,420</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='6'>&nbsp;</th>
+							<th class='taL' colspan='2'>비법정이전수입</th>
+							
+							<td class="TaR">66,046,420</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='2'>&nbsp;</th>
+							<th class='taL'>광역지방자치단체전입금</th>
+							<td class="TaR">59,210,010</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기초지방자치단체전입금</th>
+							<td class="TaR">6,836,410</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>교육경비보조금</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='2'>&nbsp;</th>
+							<th class='taL'>광역지방자치단체전입금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기초지방자치단체전입금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' colspan='3'>지방교육행정기관이전수입</th>
+							
+							
+							<td class="TaR">630,799,300</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='4'>&nbsp;</th>
+							<th class='taL' colspan='2'>교육비특별회계전입금수입</th>
+							
+							<td class="TaR">630,799,300</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>사립학교보조금수입</th>
+							<td class="TaR">630,799,300</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>기금회계전입금수입</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>기금회계전입금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' colspan='3'>기타이전수입</th>
+							
+							
+							<td class="TaR">65,000,000</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='9'>&nbsp;</th>
+							<th class='taL' colspan='2'>사학법인이전수입</th>
+							
+							<td class="TaR">65,000,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='2'>&nbsp;</th>
+							<th class='taL'>법인법정부담금</th>
+							<td class="TaR">65,000,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>법인이전수입</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>학교회계간이전수입</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='3'>&nbsp;</th>
+							<th class='taL'>학교발전기금전입금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>다른학교회계전입금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기타학교회계전입금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>기타공공이전수입</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>기타공공지원금</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='4'>자체수입</th>
+							
+							
+							
+							<td class="TaR">7,152,329,805</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='31'>&nbsp;</th>
+							<th class='taL' colspan='3'>학부모부담수입</th>
+							
+							
+							<td class="TaR">7,099,042,620</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='17'>&nbsp;</th>
+							<th class='taL' colspan='2'>등록금</th>
+							
+							<td class="TaR">4,895,510,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='3'>&nbsp;</th>
+							<th class='taL'>입학금</th>
+							<td class="TaR">133,000,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>수업료</th>
+							<td class="TaR">4,762,510,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>학교운영지원비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>수익자부담수입</th>
+							
+							<td class="TaR">2,203,532,620</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='12'>&nbsp;</th>
+							<th class='taL'>급식비</th>
+							<td class="TaR">43,500,810</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>방과후학교활동비</th>
+							<td class="TaR">822,202,450</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>현장체험학습비</th>
+							<td class="TaR">209,934,040</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>청소년단체활동비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>졸업앨범비</th>
+							<td class="TaR">6,970,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>교과서비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기숙사비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기타수익자부담수입</th>
+							<td class="TaR">1,120,925,320</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>누리과정비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>교복구입비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>운동부운영비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>돌봄활동운영비</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' colspan='3'>행정활동수입</th>
+							
+							
+							<td class="TaR">53,287,185</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='12'>&nbsp;</th>
+							<th class='taL' colspan='2'>사용료및수수료</th>
+							
+							<td class="TaR">14,900,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>사용료및수수료</th>
+							<td class="TaR">14,900,000</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>자산수입</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>자산매각대</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>적립금처분수입</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>적립금처분수입</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>보증금회수</th>
+							
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>보증금회수</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>기타행정활동수입</th>
+							
+							<td class="TaR">38,387,185</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='3'>&nbsp;</th>
+							<th class='taL'>지난년도수입</th>
+							<td class="TaR">0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>이자수입</th>
+							<td class="TaR">4,151,464</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기타행정활동수입</th>
+							<td class="TaR">34,235,721</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='4'>기타수입</th>
+							
+							
+							
+							<td class="TaR">10,836,802</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='7'>&nbsp;</th>
+							<th class='taL' colspan='3'>전년도이월금</th>
+							
+							
+							<td class="TaR">10,836,802</td>
+						</tr>
+					
+						<tr>
+							
+							<th class='taL' rowspan='6'>&nbsp;</th>
+							<th class='taL' colspan='2'>순세계잉여금</th>
+							
+							<td class="TaR">8,250,943</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>순세계잉여금</th>
+							<td class="TaR">8,250,943</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>정산대상재원사용잔액</th>
+							
+							<td class="TaR">67,219</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>정산대상재원사용잔액</th>
+							<td class="TaR">67,219</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' colspan='2'>이월금</th>
+							
+							<td class="TaR">2,518,640</td>
+						</tr>
+					
+						<tr>
+							
+							
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							<th class='taL'>이월사업비</th>
+							<td class="TaR">2,518,640</td>
+						</tr>
+					
+						<tr>
+							<th scope="colgroup" colspan="4">세입합계</th>
+							<td class="TaR">7,925,012,327</td>
+						</tr>			
+					
+					</table>
+					</div>
+				<!--  엑셀 출력 범위 설정 끝 5 -->
+				<span class="extra_info taL">※ 결산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일)</span>
+				</div>
+			</div>
+		</div>
+		<!-- 세입결산 끝 -->
+		</div>
+		<!-- //왼쪽 출력 -->
+		
+		<!-- 세출결산 -->
+		<!-- 오른쪽 출력 -->
+		<div class="box poR">
+		<!-- 엑셀 출력 범위 설정6  -->
+		
+           <div id="exceldetail4">
+           	<div class="boxct">
+	            <div class="table_wrap">
+		            <div class="table_title">
+			            <p class="intt boxin2tt">세출결산</p>
+			            <span class="unit">(단위: 원)</span>
+		            </div>
+	               <div class="schoolinfo_table_twin graytable">
+	                  <table>
+	                  	<caption>사립학교 교비회계 예·결산서(세출결산)</caption>
+						<thead>
+						
+						<tr>
+							<th scope="colgroup" colspan="2">정책단위사업</th>
+							<th scope="col" rowspan="2" style="width:20%">금액</th>
+						</tr>			
+						<tr>
+							<th scope="col">정책사업</th>
+							<th scope="col">단위사업</th>
+						</tr>				
+						
+						</thead>
+						<tbody>
+					
+						<tr>
+							<th class='taL' colspan='2'>인적자원 운용</th>
+							
+							
+							
+							<td>2,623,422,850</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='3'>&nbsp;</th>
+							
+							
+							<th class='taL'>교직원보수</th>
+							<td>2,299,728,380</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기타 교직원 보수</th>
+							<td>32,579,360</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>교직원 복지 및 역량강화</th>
+							<td>291,115,110</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>학생복지/교육격차 해소</th>
+							
+							
+							
+							<td>1,565,571,670</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='5'>&nbsp;</th>
+							
+							
+							<th class='taL'>급식 관리</th>
+							<td>718,851,530</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기숙사 관리</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>보건관리</th>
+							<td>53,676,140</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>교육격차 해소</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>학생복지</th>
+							<td>793,044,000</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>기본적 교육활동</th>
+							
+							
+							
+							<td>1,392,292,405</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='3'>&nbsp;</th>
+							
+							
+							<th class='taL'>교과 활동</th>
+							<td>1,057,699,173</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>창의적 체험활동</th>
+							<td>334,593,232</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>자유학기(년) 활동</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>선택적 교육활동</th>
+							
+							
+							
+							<td>902,447,730</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='6'>&nbsp;</th>
+							
+							
+							<th class='taL'>방과후학교 운영</th>
+							<td>845,475,450</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>직업교육</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>국제교육</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>독서활동</th>
+							<td>56,972,280</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>교기육성</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>기타 선택적 교육활동</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>교육활동 지원</th>
+							
+							
+							
+							<td>418,826,925</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='5'>&nbsp;</th>
+							
+							
+							<th class='taL'>교무업무 운영</th>
+							<td>322,112,605</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>생활지도 운영</th>
+							<td>67,419,380</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>연구학교 운영</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>학습지원실 운영</th>
+							<td>29,294,940</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>교육여건 개선</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>학교 일반운영</th>
+							
+							
+							
+							<td>449,734,302</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='3'>&nbsp;</th>
+							
+							
+							<th class='taL'>학교기관운영</th>
+							<td>129,202,361</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>시설 장비 유지</th>
+							<td>317,153,961</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>학교운영 협력</th>
+							<td>3,377,980</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>학교시설 확충</th>
+							
+							
+							
+							<td>563,480,620</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='1'>&nbsp;</th>
+							
+							
+							<th class='taL'>시설확충 및 개선</th>
+							<td>563,480,620</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' colspan='2'>학교 재무활동</th>
+							
+							
+							
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							<th class='taL' rowspan='2'>&nbsp;</th>
+							
+							
+							<th class='taL'>반환금</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							
+							
+							
+							<th class='taL'>예비비</th>
+							<td>0</td>
+						</tr>
+					
+						<tr>
+							<th scope="colgroup" colspan="2">세출합계</th>
+							<td class="TaR">7,915,776,502</td>
+						</tr>			
+					
+					</tbody>
+					</table>
+					</div>
+				<!-- 엑셀 출력 범위 설정 끝6 -->
+				<span class="extra_info taL">※ 결산기준 : 2025학년도(2025년 3월 1일 ~ 2026년 2월 28일)</span>
+				</div>
+			</div>
+		</div>
+		</div>
+		<!-- 오른쪽 출력 -->
+		<!-- 세출결산 끝 -->
+
+		<!-- //두개 테이블 한줄 출력 -->
+		
+	</div>
+</div>
+<!-- 자세히보기 테이블 끝 -->
+<!-- 작성자 엑셀출력 -->
+<div id="excelN">
+	<!-- 작성자테이블 -->
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 소셜로그인 정보 -->
+
+
+
+
+<div class="manager_info">
+	<ul>
+		<li>학교 : 동산초등학교&nbsp;&nbsp;|</li>
+		<li>작성자 : 김영규&nbsp;&nbsp;|</li>
+		<li>확인자 : 김완기</li>
+	</ul>
+</div>
+	<!-- //작성자테이블끝 -->
+</div>
+<!-- 작성자 엑셀출력 -->
+
+<div id="jipyoTableBox"></div>
+
+
+	<!-- 공시가이드테이블 -->
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 소셜로그인 정보 -->
+
+
+
+
+
+<div class="school_wrap">
+	<div class="MD" id="contents">
+		<div class="contents_wrap">
+		<br>
+			<div class="open_nuri_w">
+				<a href="http://www.kogl.or.kr/info/license.do#03-tab" target="_blank" title="공공누리 새 창 열림">
+					<img src="/images/new/openapi/nuri_new.png" alt="공공누리 공공저작물 자유이용허락-출처표시+변경금지">
+				</a>	
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="guide" id="gongsiGuide_40">
+	
+	<p>공시가이드</p>
+	<div>●공시기관 : 사립학교 전체<br>●공시내용 : 교비회계 예산, 교비회계 결산 내용<br><br>  ※ 자료기준일에 상관없이, 학교알리미 공시년월 5월에 보여지는 자료는 2026학년도 본예산서이며 공시년월 9월에 보여지는 자료는 2025학년도 본예산서와 2025학년도 결산서 내용이 보여짐<br><br>【예·결산서(세입·세출)】: 과목에 대한 상세 설명은 시·도교육청 학교회계 예산편성 지침 참조<br><br>◈ 공시기관 구분 (초등학교, 중학교, 고등학교, 특수학교, 각종학교, 기타학교)<br>◈ 허위내용 및 오류 신고 (schoolinfo@keris.or.kr)</div>
+	
+</div>   
+	<!-- //공시가이드테이블끝-->
+
+	<!-- </div>
+	</article>
+	</body>	 -->

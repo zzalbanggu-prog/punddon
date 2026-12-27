@@ -10,6 +10,12 @@
 - [푼돈투자자 유튜브](https://www.youtube.com/@%ED%91%BC%EB%8F%88%ED%88%AC%EC%9E%90%EC%9E%90): AI가 추천한 종목을 매주 100달러씩 실제로 사 보고 결과를 공개하는 시리즈
 - [사이트 소개](https://punddon.com/about): 운영자 소개, 계산 기준, 갱신 주기
 
+## 데이터 리포트
+- [데이터 리포트 목록](https://punddon.com/report): 공시·판매 자료를 직접 비교한 분석 글
+- [국민연금 비중과 지분율 3년 변화](https://punddon.com/report/nps-3yr-changes): 국내 주식 206개 비교 (자료 기준: 2023~2025년 말)
+- [공공기관 평균연봉과 초봉 순위 반전](https://punddon.com/report/public-salary-gap): 알리오 355곳 (자료 기준: 2025년 결산)
+- [많이 팔린 차 11종 5년 세금 비교](https://punddon.com/report/car-sales-tax-cost): 자동차세·취득세 (자료 기준: 2026년 12월)
+
 ## 투자·배당
 
 - [SCHD 배당금 계산기](https://punddon.com/schd): 월 배당 목표에 필요한 투자금과 몇 년 뒤 세후 월 배당금 (자료 기준: 2026년 12월 17일 (주가·환율))

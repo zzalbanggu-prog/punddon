@@ -54,4 +54,4 @@ var hs=d.querySelectorAll(".hl-l a"),ds=d.querySelectorAll(".dots i"),n=0,stop=f
 var x0=null;box.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});box.addEventListener("touchend",function(e){var m=e.changedTouches[0].clientX-x0;if(Math.abs(m)>40)go((n+(m<0?1:-1)+hs.length)%hs.length);stop=false});
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(!stop&&!d.hidden)go((n+1)%hs.length)},4500);
 })();
-</script><script src="/dock.js?v=2" defer></script><script src="/pwa.js" defer></script></body></html>
+</script><script src="/dock.js?v=3" defer></script><script src="/pwa.js" defer></script></body></html>

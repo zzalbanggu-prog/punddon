@@ -28,3 +28,25 @@
   var t=0;function q(){if(!t)t=requestAnimationFrame(function(){t=0;run()})}
   addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',run);run();
 })();
+
+/* 계산기마다 제목이 딱 맞는 블로그 글로 연결. 블로그 첫 화면으로만 가던 링크를 바꾸고, 맞는 글이 없으면 원래대로 둔다. */
+(function(){
+  var M={'schd':/SCHD|슈드/i,'dividend':/배당주|배당금|배당 ?ETF|월배당|커버드콜/i,'qld':/QLD/i,'average-down':/물타기/,'rebalancing':/리밸런싱|QLD.{0,6}SCHD|SCHD.{0,6}QLD|포트폴리오/i,
+    'overseas-stock-tax':/(해외|미국) ?주식.{0,12}(양도|세금|공제)|250만/,'productive-isa':/ISA/,'roc-tax-refund':/커버드콜|배당소득세|ROC/,'nps-stocks':/국민연금.{0,12}(주식|종목|보유)/,
+    'gift-tax':/증여|엄마가 준 돈|부모.{0,8}돈/,'annuity-gift':/유기정기금|증여/,'child-stock-gift':/(자녀|아이|미성년).{0,14}(주식|증여|계좌)|아동수당/,'capital-gains-tax':/(집|아파트|주택|부동산).{0,12}양도|1주택/,
+    'acquisition-tax':/(집|아파트|주택|부동산|생애최초).{0,12}취득세/,'property-tax':/재산세/,'repair-fund':/장기수선|장충금/,'brokerage-fee':/복비|중개/,'jeonse-vs-monthly':/전세|월세/,'school-ranking':/초품아|초등학교|학군/,
+    'loan':/대출 ?이자|대출.{0,8}(금리|이자)|주담대/,'refinance':/대환|대출.{0,6}갈아타기/,'prepayment-fee':/중도상환/,'stress-dsr':/DSR|대출 ?한도|주담대/i,
+    'weekly-holiday-pay':/주휴|최저임금|최저시급/,'night-pay':/야간수당|야근수당|연장수당/,'unemployment-benefit':/실업급여|구직급여/,'public-salary':/(공기업|공공기관).{0,10}(연봉|초봉)/,
+    'pension-tax-credit':/연금저축|IRP/,'card-deduction':/(신용|체크)카드.{0,20}(공제|연말정산|세금)|연말정산.{0,20}카드/,'hometown':/고향사랑/,'health-dependent':/피부양자|건강보험료|건보료/,'childcare-time':/육아시간/,
+    'car-tax':/자동차세/,'car-acquisition-tax':/(자동차|전기차|모델 ?Y|테슬라).{0,14}(취득세|취등록세)/i,'ev-price':/전기차|보조금.{0,10}(차|모델)|모델 ?Y/i,'tesla':/테슬라|모델 ?Y/i,'car-size':/차.{0,6}크기/,'car-sales-ranking':/(차|자동차).{0,8}판매/};
+  var p=location.pathname.replace(/^\/|\.html$/g,''),re=M[p],H='https://blog.naver.com/punddon';if(!re||!window.fetch)return;
+  var A=[].slice.call(document.querySelectorAll('a.blog,a.my,.dock a')).filter(function(a){return a.getAttribute('href')===H});if(!A.length)return;
+  function put(items){
+    var L=(items||[]).filter(function(x){return x&&x.title&&/^https:\/\/blog\.naver\.com\/punddon\/\d+$/.test(x.link)&&re.test(x.title)&&!/주간 ?리포트|챌린지|AI가/.test(x.title)});if(!L.length)return;
+    A.forEach(function(a,i){var x=L[a.closest('.dock')&&L[1]?1:0],t;a.href=x.link;
+      if(a.classList.contains('my')){t=a.querySelector('b');if(t)t.textContent=x.title;t=a.querySelector('u');if(t)t.textContent='글 보기';return}
+      if(a.closest('.dock')){t=a.querySelector('span');if(t)t.textContent=x.title;return}
+      t=a.querySelector('span');if(t){t.textContent='';var b=document.createElement('b');b.textContent=x.title;t.appendChild(b);t.appendChild(document.createElement('br'));t.appendChild(document.createTextNode('푼돈투자자 블로그에서 보기'))}})}
+  var K='pd-posts';try{var c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.t<36e5){put(c.i);return}}catch(e){}
+  fetch('/api/blog-rss').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.items)return;put(j.items);try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),i:j.items}))}catch(e){}}).catch(function(){});
+})();

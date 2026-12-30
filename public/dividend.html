@@ -9,4 +9,4 @@ if(old&&old.dataset.k===key&&old===T.rows[T.rows.length-1])return;if(old)old.rem
 var r=document.createElement("tr");r.className="after";r.dataset.k=key;v.forEach(function(t){var d=document.createElement("td");d.textContent=t;r.appendChild(d)});last.parentNode.appendChild(r);
 note.textContent=y+"년을 다 모은 뒤, 그때 가진 주식으로 앞으로 1년 동안 받을 배당의 월평균이에요. 아래 표의 '"+y+"년' 행은 아직 모으는 중인 "+y+"년 차에 실제로 받은 돈이라 조금 다릅니다.";
 cap.textContent="'"+y+"년' 행은 "+y+"년 차 한 해 동안 실제로 받은 배당, 마지막 '"+y+"년 뒤 1년간' 행은 다 모은 뒤 1년 동안 받을 배당입니다. 맨 위 결과 숫자는 마지막 행과 같은 기준이에요."}
-new MutationObserver(run).observe(T,{childList:true,subtree:true});new MutationObserver(run).observe($("res"),{childList:true,subtree:true,characterData:true});run()})();</script><script src="/pd.js" defer></script><script src="/dock.js?v=2" defer></script><script src="/pwa.js" defer></script></body></html>
+new MutationObserver(run).observe(T,{childList:true,subtree:true});new MutationObserver(run).observe($("res"),{childList:true,subtree:true,characterData:true});run()})();</script><script src="/pd.js" defer></script><script src="/dock.js?v=3" defer></script><script src="/pwa.js" defer></script></body></html>

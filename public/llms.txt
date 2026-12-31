@@ -12,6 +12,9 @@
 
 ## 데이터 리포트
 - [데이터 리포트 목록](https://punddon.com/report): 공시·판매 자료를 직접 비교한 분석 글
+- [초등 1학년 늘어난 동네 7곳](https://punddon.com/report/first-grade-change): 전국 6,274곳, 2024년과 2026년 비교 (자료 기준: 2026년 5월 공시)
+- [초등 6학년 전입·전출이 많은 동네](https://punddon.com/report/grade6-transfer): 시·군·구 256곳 (자료 기준: 2025학년도)
+- [공공기관 연봉 인상률과 물가 비교](https://punddon.com/report/public-salary-growth): 346곳 2021~2025년 (자료 기준: 2025년 결산)
 - [국민연금 비중과 지분율 3년 변화](https://punddon.com/report/nps-3yr-changes): 국내 주식 206개 비교 (자료 기준: 2023~2025년 말)
 - [공공기관 평균연봉과 초봉 순위 반전](https://punddon.com/report/public-salary-gap): 알리오 355곳 (자료 기준: 2025년 결산)
 - [많이 팔린 차 11종 5년 세금 비교](https://punddon.com/report/car-sales-tax-cost): 자동차세·취득세 (자료 기준: 2026년 12월)

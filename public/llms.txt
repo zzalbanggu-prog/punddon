@@ -12,6 +12,8 @@
 
 ## 데이터 리포트
 - [데이터 리포트 목록](https://punddon.com/report): 공시·판매 자료를 직접 비교한 분석 글
+- [QLD 적립식 10년, 127가지 시작 시점 비교](https://punddon.com/report/qld-10year-timing): 매달 30만원 기준 최저·가운데·최고 (자료 기준: 2006년 7월~2026년 12월 23일)
+- [국민연금 해외주식 지분율 변화](https://punddon.com/report/nps-global-shift): 해외 주식 232개 비교 (자료 기준: 2023년 말과 2025년 말)
 - [초등 1학년 늘어난 동네 7곳](https://punddon.com/report/first-grade-change): 전국 6,274곳, 2024년과 2026년 비교 (자료 기준: 2026년 5월 공시)
 - [초등 6학년 전입·전출이 많은 동네](https://punddon.com/report/grade6-transfer): 시·군·구 256곳 (자료 기준: 2025학년도)
 - [공공기관 연봉 인상률과 물가 비교](https://punddon.com/report/public-salary-growth): 346곳 2021~2025년 (자료 기준: 2025년 결산)
